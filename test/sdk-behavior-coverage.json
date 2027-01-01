@@ -1,0 +1,12 @@
+{
+  "renderedCases": 205,
+  "kinds": [
+    "auth-application",
+    "empty-response",
+    "error-response",
+    "form-request",
+    "json-response",
+    "path-serialization",
+    "query-serialization"
+  ]
+}
