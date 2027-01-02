@@ -71,7 +71,8 @@ class BasicCredentials
 
     public function __construct(
         public string $username,
-        #[\SensitiveParameter] public string $password,
+        #[\SensitiveParameter]
+        public string $password,
     ) {}
 }
 
