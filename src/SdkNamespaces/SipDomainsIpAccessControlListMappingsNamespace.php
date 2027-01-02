@@ -138,4 +138,42 @@ class SipDomainsIpAccessControlListMappingsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists IP access control list mappings for a SIP domain. Use the pagination
+     * parameters to control the page size and track the requested page. The response
+     * includes mapping resources and pagination metadata.
+     *
+     * Retrieve a list of IpAccessControlListMapping resources.
+     *
+     * @param string $accountSid
+     *   The unique id of the Account that is responsible for this resource.
+     * @param string $domainSid
+     *   A 34 character string that uniquely identifies the SIP domain.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSipSipDomainSipIpAccessControlListMapping>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $domainSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from SipDomainsIpAccessControlListMappings::listSipDomainsIpAccessControlListMappingsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $domainSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

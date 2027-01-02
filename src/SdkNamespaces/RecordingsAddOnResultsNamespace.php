@@ -115,4 +115,42 @@ class RecordingsAddOnResultsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists AddOnResults belonging to a recording. Use `PageSize` and `PageToken` to
+     * control which results are returned and to navigate the paginated response.
+     *
+     * Retrieve a list of results belonging to the recording
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Recording AddOnResult resources to read.
+     * @param string $referenceSid
+     *   The SID of the recording to which the result to read belongs.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountRecordingRecordingAddOnResult>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $referenceSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from RecordingsAddOnResults::listRecordingsAddOnResultsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $referenceSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

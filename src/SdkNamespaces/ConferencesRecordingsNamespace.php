@@ -79,6 +79,70 @@ class ConferencesRecordingsNamespace
         );
     }
     /**
+     * Lists recordings associated with a conference. Use the date filter to narrow
+     * results and the page parameters to navigate through the conference's
+     * recordings.
+     *
+     * Retrieve a list of recordings belonging to the call used to make the request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Conference Recording resources to read.
+     * @param string $conferenceSid
+     *   The Conference SID that identifies the conference associated with the
+     *   recording to read.
+     * @param string|null $dateCreated
+     *   The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return
+     *   recordings generated at or before midnight on a given date, and
+     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight
+     *   on a date.
+     * @param string|null $dateCreated_2
+     *   The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return
+     *   recordings generated at or before midnight on a given date, and
+     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight
+     *   on a date.
+     * @param string|null $dateCreated_3
+     *   The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return
+     *   recordings generated at or before midnight on a given date, and
+     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight
+     *   on a date.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountConferenceConferenceRecording>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $conferenceSid,
+        string|null $dateCreated = null,
+        string|null $dateCreated_2 = null,
+        string|null $dateCreated_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from ConferencesRecordings::listConferencesRecordingsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $conferenceSid,
+            $dateCreated,
+            $dateCreated_2,
+            $dateCreated_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Updates the status of a conference recording and, when pausing it, can control
      * how the pause is recorded. Supply `Status` to select the recording state; use
      * `Twilio.CURRENT` as `Sid` to target the active recording.

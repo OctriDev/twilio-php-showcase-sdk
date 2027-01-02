@@ -87,224 +87,159 @@ trait IncomingPhoneNumbersLocalJsonMethods
     }
 
     /**
-     * Creates a local incoming phone number for an account. Supply `PhoneNumber` in
-     * E.164 format and configure optional voice, SMS, and callback settings as
-     * needed. The response includes the created phone number resource and its SID.
+     * Lists local incoming phone numbers available to an account. Use the filters to
+     * narrow results by name, phone number, or origin, and the paging parameters to
+     * select a page of results.
      *
      * @param string $accountSid
      *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
-     *   will create the resource.
-     * @param string $phoneNumber
-     *   The phone number to purchase specified in
-     *   [E.164](https://www.twilio.com/docs/glossary/what-e164) format. E.164 phone
-     *   numbers consist of a + followed by the country code and subscriber number
-     *   without punctuation characters. For example, +14155551234.
-     * @param string|null $apiVersion
-     *   The API version to use for incoming calls made to the new phone number. The
-     *   default is `2010-04-01`.
+     *   created the resources to read.
+     * @param bool|null $beta
+     *   Whether to include phone numbers new to the Twilio platform. Can be: `true`
+     *   or `false` and the default is `true`.
      * @param string|null $friendlyName
-     *   A descriptive string that you created to describe the new phone number. It
-     *   can be up to 64 characters long. By default, this is a formatted version of
-     *   the phone number.
-     * @param string|null $smsApplicationSid
-     *   The SID of the application that should handle SMS messages sent to the new
-     *   phone number. If an `sms_application_sid` is present, we ignore all of the
-     *   `sms_*_url` urls and use those set on the application.
-     * @param CreateIncomingPhoneNumbersLocalSmsFallbackMethod|string|null $smsFallbackMethod
-     *   The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET`
-     *   or `POST` and defaults to `POST`.
-     * @param string|null $smsFallbackUrl
-     *   The URL that we should call when an error occurs while requesting or
-     *   executing the TwiML defined by `sms_url`.
-     * @param CreateIncomingPhoneNumbersLocalSmsMethod|string|null $smsMethod
-     *   The HTTP method that we should use to call `sms_url`. Can be: `GET` or
-     *   `POST` and defaults to `POST`.
-     * @param string|null $smsUrl
-     *   The URL we should call when the new phone number receives an incoming SMS
-     *   message.
-     * @param string|null $statusCallback
-     *   The URL we should call using the `status_callback_method` to send status
-     *   information to your application.
-     * @param CreateIncomingPhoneNumbersLocalStatusCallbackMethod|string|null $statusCallbackMethod
-     *   The HTTP method we should use to call `status_callback`. Can be: `GET` or
-     *   `POST` and defaults to `POST`.
-     * @param string|null $voiceApplicationSid
-     *   The SID of the application we should use to handle calls to the new phone
-     *   number. If a `voice_application_sid` is present, we ignore all of the voice
-     *   urls and use only those set on the application. Setting a
-     *   `voice_application_sid` will automatically delete your `trunk_sid` and vice
-     *   versa.
-     * @param bool|null $voiceCallerIdLookup
-     *   Whether to lookup the caller's name from the CNAM database and post it to
-     *   your app. Can be: `true` or `false` and defaults to `false`.
-     * @param CreateIncomingPhoneNumbersLocalVoiceFallbackMethod|string|null $voiceFallbackMethod
-     *   The HTTP method that we should use to call `voice_fallback_url`. Can be:
-     *   `GET` or `POST` and defaults to `POST`.
-     * @param string|null $voiceFallbackUrl
-     *   The URL that we should call when an error occurs retrieving or executing the
-     *   TwiML requested by `url`.
-     * @param CreateIncomingPhoneNumbersLocalVoiceMethod|string|null $voiceMethod
-     *   The HTTP method that we should use to call `voice_url`. Can be: `GET` or
-     *   `POST` and defaults to `POST`.
-     * @param string|null $voiceUrl
-     *   The URL that we should call to answer a call to the new phone number. The
-     *   `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid`
-     *   is set.
-     * @param string|null $identitySid
-     *   The SID of the Identity resource that we should associate with the new phone
-     *   number. Some regions require an identity to meet local regulations.
-     * @param string|null $addressSid
-     *   The SID of the Address resource we should associate with the new phone
-     *   number. Some regions require addresses to meet local regulations.
-     * @param IncomingPhoneNumberLocalEnumEmergencyStatus|string|null $emergencyStatus
-     *   The parameter displays if emergency calling is enabled for this number.
-     *   Active numbers may place emergency calls by dialing valid emergency numbers
-     *   for the country.
-     * @param string|null $emergencyAddressSid
-     *   The SID of the emergency address configuration to use for emergency calling
-     *   from the new phone number.
-     * @param string|null $trunkSid
-     *   The SID of the Trunk we should use to handle calls to the new phone number.
-     *   If a `trunk_sid` is present, we ignore all of the voice urls and voice
-     *   applications and use only those set on the Trunk. Setting a `trunk_sid` will
-     *   automatically delete your `voice_application_sid` and vice versa.
-     * @param IncomingPhoneNumberLocalEnumVoiceReceiveMode|string|null $voiceReceiveMode
-     * @param string|null $bundleSid
-     *   The SID of the Bundle resource that you associate with the phone number.
-     *   Some regions require a Bundle to meet local Regulations.
-     * @return ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal
+     *   A string that identifies the resources to read.
+     * @param string|null $phoneNumber
+     *   The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param string|null $origin
+     *   Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
      */
-    public static function createIncomingPhoneNumbersLocal(
+    public static function listIncomingPhoneNumbersLocalPaginated(
         ClientConfig $clientConfig,
         string $accountSid,
-        string $phoneNumber,
-        string|null $apiVersion = null,
+        bool|null $beta = null,
         string|null $friendlyName = null,
-        string|null $smsApplicationSid = null,
-        CreateIncomingPhoneNumbersLocalSmsFallbackMethod|string|null $smsFallbackMethod = null,
-        string|null $smsFallbackUrl = null,
-        CreateIncomingPhoneNumbersLocalSmsMethod|string|null $smsMethod = null,
-        string|null $smsUrl = null,
-        string|null $statusCallback = null,
-        CreateIncomingPhoneNumbersLocalStatusCallbackMethod|string|null $statusCallbackMethod = null,
-        string|null $voiceApplicationSid = null,
-        bool|null $voiceCallerIdLookup = null,
-        CreateIncomingPhoneNumbersLocalVoiceFallbackMethod|string|null $voiceFallbackMethod = null,
-        string|null $voiceFallbackUrl = null,
-        CreateIncomingPhoneNumbersLocalVoiceMethod|string|null $voiceMethod = null,
-        string|null $voiceUrl = null,
-        string|null $identitySid = null,
-        string|null $addressSid = null,
-        IncomingPhoneNumberLocalEnumEmergencyStatus|string|null $emergencyStatus = null,
-        string|null $emergencyAddressSid = null,
-        string|null $trunkSid = null,
-        IncomingPhoneNumberLocalEnumVoiceReceiveMode|string|null $voiceReceiveMode = null,
-        string|null $bundleSid = null,
+        string|null $phoneNumber = null,
+        string|null $origin = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
         ?RequestOptions $requestOptions = null,
-    ): ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal {
-        Validation::validateLength('AccountSid', $accountSid, min: 34, max: 34);
-        Validation::validatePattern('AccountSid', $accountSid, '^AC[0-9a-fA-F]{32}$');
-
-        if ($smsApplicationSid !== null) {
-            Validation::validateLength('SmsApplicationSid', $smsApplicationSid, min: 34, max: 34);
-            Validation::validatePattern('SmsApplicationSid', $smsApplicationSid, '^AP[0-9a-fA-F]{32}$');
-        }
-
-        if ($smsFallbackUrl !== null) {
-            Validation::validateUri('SmsFallbackUrl', $smsFallbackUrl);
-        }
-
-        if ($smsUrl !== null) {
-            Validation::validateUri('SmsUrl', $smsUrl);
-        }
-
-        if ($statusCallback !== null) {
-            Validation::validateUri('StatusCallback', $statusCallback);
-        }
-
-        if ($voiceApplicationSid !== null) {
-            Validation::validateLength('VoiceApplicationSid', $voiceApplicationSid, min: 34, max: 34);
-            Validation::validatePattern('VoiceApplicationSid', $voiceApplicationSid, '^AP[0-9a-fA-F]{32}$');
-        }
-
-        if ($voiceFallbackUrl !== null) {
-            Validation::validateUri('VoiceFallbackUrl', $voiceFallbackUrl);
-        }
-
-        if ($voiceUrl !== null) {
-            Validation::validateUri('VoiceUrl', $voiceUrl);
-        }
-
-        if ($identitySid !== null) {
-            Validation::validateLength('IdentitySid', $identitySid, min: 34, max: 34);
-            Validation::validatePattern('IdentitySid', $identitySid, '^RI[0-9a-fA-F]{32}$');
-        }
-
-        if ($addressSid !== null) {
-            Validation::validateLength('AddressSid', $addressSid, min: 34, max: 34);
-            Validation::validatePattern('AddressSid', $addressSid, '^AD[0-9a-fA-F]{32}$');
-        }
-
-        if ($emergencyAddressSid !== null) {
-            Validation::validateLength('EmergencyAddressSid', $emergencyAddressSid, min: 34, max: 34);
-            Validation::validatePattern('EmergencyAddressSid', $emergencyAddressSid, '^AD[0-9a-fA-F]{32}$');
-        }
-
-        if ($trunkSid !== null) {
-            Validation::validateLength('TrunkSid', $trunkSid, min: 34, max: 34);
-            Validation::validatePattern('TrunkSid', $trunkSid, '^TK[0-9a-fA-F]{32}$');
-        }
-
-        if ($bundleSid !== null) {
-            Validation::validateLength('BundleSid', $bundleSid, min: 34, max: 34);
-            Validation::validatePattern('BundleSid', $bundleSid, '^BU[0-9a-fA-F]{32}$');
-        }
-
-        $sdkResponse = SdkClient::request(
-            'POST',
-            '/2010-04-01/Accounts/'
-                . SdkClient::encodePathSegment($accountSid, 'AccountSid')
-                . '/IncomingPhoneNumbers/Local.json',
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/IncomingPhoneNumbers/Local.json';
+        $_page = self::listIncomingPhoneNumbersLocal(
             $clientConfig,
-            body: [
-                'PhoneNumber' => $phoneNumber,
-                ...SdkClient::omitNull([
-                    'ApiVersion' => $apiVersion,
-                    'FriendlyName' => $friendlyName,
-                    'SmsApplicationSid' => $smsApplicationSid,
-                    'SmsFallbackMethod' => $smsFallbackMethod,
-                    'SmsFallbackUrl' => $smsFallbackUrl,
-                    'SmsMethod' => $smsMethod,
-                    'SmsUrl' => $smsUrl,
-                    'StatusCallback' => $statusCallback,
-                    'StatusCallbackMethod' => $statusCallbackMethod,
-                    'VoiceApplicationSid' => $voiceApplicationSid,
-                    'VoiceCallerIdLookup' => $voiceCallerIdLookup,
-                    'VoiceFallbackMethod' => $voiceFallbackMethod,
-                    'VoiceFallbackUrl' => $voiceFallbackUrl,
-                    'VoiceMethod' => $voiceMethod,
-                    'VoiceUrl' => $voiceUrl,
-                    'IdentitySid' => $identitySid,
-                    'AddressSid' => $addressSid,
-                    'EmergencyStatus' => $emergencyStatus,
-                    'EmergencyAddressSid' => $emergencyAddressSid,
-                    'TrunkSid' => $trunkSid,
-                    'VoiceReceiveMode' => $voiceReceiveMode,
-                    'BundleSid' => $bundleSid,
-                ]),
-            ],
-            contentType: 'application/x-www-form-urlencoded',
-            returnType: ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal::class,
-            decoder: 'json',
-            operationId: 'createIncomingPhoneNumbersLocal',
-            requestOptions: $requestOptions,
+            $accountSid,
+            $beta,
+            $friendlyName,
+            $phoneNumber,
+            $origin,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
         );
-        return SdkClient::decoded(
-            $sdkResponse,
-            static fn() => SdkClient::typedData(
-                $sdkResponse,
-                ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal::class,
-            ),
+        while (true) {
+            $_items = $_page->incomingPhoneNumbers ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listIncomingPhoneNumbersLocal");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListIncomingPhoneNumbersLocalResponse::class,
+                operationId: 'listIncomingPhoneNumbersLocal',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListIncomingPhoneNumbersLocalResponse::class);
+        }
+    }
+
+    /**
+     * Lists local incoming phone numbers available to an account. Use the filters to
+     * narrow results by name, phone number, or origin, and the paging parameters to
+     * select a page of results.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the resources to read.
+     * @param bool|null $beta
+     *   Whether to include phone numbers new to the Twilio platform. Can be: `true`
+     *   or `false` and the default is `true`.
+     * @param string|null $friendlyName
+     *   A string that identifies the resources to read.
+     * @param string|null $phoneNumber
+     *   The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param string|null $origin
+     *   Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<
+     *     int,
+     *     array{
+     *         data:ListIncomingPhoneNumbersLocalResponse,
+     *         items:list<ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>,
+     *         hasMore:bool,
+     *     }
+     * >
+     */
+
+    public static function listIncomingPhoneNumbersLocalPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        bool|null $beta = null,
+        string|null $friendlyName = null,
+        string|null $phoneNumber = null,
+        string|null $origin = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/IncomingPhoneNumbers/Local.json';
+        $_page = self::listIncomingPhoneNumbersLocal(
+            $clientConfig,
+            $accountSid,
+            $beta,
+            $friendlyName,
+            $phoneNumber,
+            $origin,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
         );
+        while (true) {
+            $_items = $_page->incomingPhoneNumbers ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listIncomingPhoneNumbersLocal");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListIncomingPhoneNumbersLocalResponse::class,
+                operationId: 'listIncomingPhoneNumbersLocal',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListIncomingPhoneNumbersLocalResponse::class);
+        }
     }
 }

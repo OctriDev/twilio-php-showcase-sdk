@@ -59,6 +59,40 @@ class SipDomainsNamespace
         );
     }
     /**
+     * Lists SIP domains belonging to an account. Use the page parameters to control
+     * which results you retrieve and how many domains appear in each page.
+     *
+     * Retrieve a list of domains belonging to the account used to make the request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the SipDomain resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSipSipDomain>
+     */
+    public function listPaginated(
+        string $accountSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from SipDomains::listSipDomainsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Creates a SIP domain for an account. Supply `DomainName` and optionally
      * configure its voice URLs, SIP registration, security, and emergency calling
      * settings.

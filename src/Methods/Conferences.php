@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class Conferences
 {
     use ConferencesMethods;
+    use ConferencesAccountsMethods;
 }

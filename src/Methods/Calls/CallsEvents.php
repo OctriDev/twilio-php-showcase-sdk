@@ -212,4 +212,126 @@ class CallsEvents
             static fn() => SdkClient::typedData($sdkResponse, ListCallsEventsResponse::class),
         );
     }
+
+    /**
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid`
+     * to identify the account and call, and use the page parameters to navigate the
+     * results.
+     *
+     * Retrieve a list of all events for a call.
+     *
+     * @param string $accountSid
+     *   The unique SID identifier of the Account.
+     * @param string $callSid
+     *   The unique SID identifier of the Call.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountCallCallEvent>
+     */
+    public static function listCallsEventsPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $callSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Calls/' . SdkClient::encodePathSegment($callSid, 'CallSid') . '/Events.json';
+        $_page = self::listCallsEvents(
+            $clientConfig,
+            $accountSid,
+            $callSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->events ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listCallsEvents");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListCallsEventsResponse::class,
+                operationId: 'listCallsEvents',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListCallsEventsResponse::class);
+        }
+    }
+
+    /**
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid`
+     * to identify the account and call, and use the page parameters to navigate the
+     * results.
+     *
+     * Retrieve a list of all events for a call.
+     *
+     * @param string $accountSid
+     *   The unique SID identifier of the Account.
+     * @param string $callSid
+     *   The unique SID identifier of the Call.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,array{data:ListCallsEventsResponse,items:list<ApiV2010AccountCallCallEvent>,hasMore:bool}>
+     */
+
+    public static function listCallsEventsPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $callSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Calls/' . SdkClient::encodePathSegment($callSid, 'CallSid') . '/Events.json';
+        $_page = self::listCallsEvents(
+            $clientConfig,
+            $accountSid,
+            $callSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->events ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listCallsEvents");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListCallsEventsResponse::class,
+                operationId: 'listCallsEvents',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListCallsEventsResponse::class);
+        }
+    }
 }

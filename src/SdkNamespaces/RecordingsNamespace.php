@@ -146,4 +146,83 @@ class RecordingsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists recordings belonging to the account identified by `AccountSid`. Filter
+     * results by creation date, call, conference, or soft-deletion status, and use
+     * `PageSize` and `PageToken` to control pagination.
+     *
+     * Retrieve a list of recordings belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Recording resources to read.
+     * @param \DateTimeInterface|string|null $dateCreated
+     *   Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or before
+     *   midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings that
+     *   were created on or after midnight of this date.
+     * @param \DateTimeInterface|string|null $dateCreated_2
+     *   Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or before
+     *   midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings that
+     *   were created on or after midnight of this date.
+     * @param \DateTimeInterface|string|null $dateCreated_3
+     *   Only include recordings that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read recordings that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read recordings that were created on or before
+     *   midnight of this date, and `DateCreated>=YYYY-MM-DD` to read recordings that
+     *   were created on or after midnight of this date.
+     * @param string|null $callSid
+     *   The [Call](https://www.twilio.com/docs/voice/api/call-resource) SID of the
+     *   resources to read.
+     * @param string|null $conferenceSid
+     *   The Conference SID that identifies the conference associated with the
+     *   recording to read.
+     * @param bool|null $includeSoftDeleted
+     *   A boolean parameter indicating whether to retrieve soft deleted recordings
+     *   or not. Recordings metadata are kept after deletion for a retention period
+     *   of 40 days.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountRecording>
+     */
+    public function listPaginated(
+        string $accountSid,
+        \DateTimeInterface|string|null $dateCreated = null,
+        \DateTimeInterface|string|null $dateCreated_2 = null,
+        \DateTimeInterface|string|null $dateCreated_3 = null,
+        string|null $callSid = null,
+        string|null $conferenceSid = null,
+        bool|null $includeSoftDeleted = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from Recordings::listRecordingsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $dateCreated,
+            $dateCreated_2,
+            $dateCreated_3,
+            $callSid,
+            $conferenceSid,
+            $includeSoftDeleted,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

@@ -196,6 +196,104 @@ trait KeysMethods
     }
 
     /**
+     * Lists API Keys created by a specific account. Use the page parameters to
+     * navigate the results, and set `PageSize` to control how many keys each page
+     * contains.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Key resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountKey>
+     */
+    public static function listKeysPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Keys.json';
+        $_page = self::listKeys($clientConfig, $accountSid, $pageSize, $page, $pageToken, $requestOptions);
+        while (true) {
+            $_items = $_page->keys ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listKeys");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListKeysResponse::class,
+                operationId: 'listKeys',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListKeysResponse::class);
+        }
+    }
+
+    /**
+     * Lists API Keys created by a specific account. Use the page parameters to
+     * navigate the results, and set `PageSize` to control how many keys each page
+     * contains.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Key resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,array{data:ListKeysResponse,items:list<ApiV2010AccountKey>,hasMore:bool}>
+     */
+
+    public static function listKeysPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Keys.json';
+        $_page = self::listKeys($clientConfig, $accountSid, $pageSize, $page, $pageToken, $requestOptions);
+        while (true) {
+            $_items = $_page->keys ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listKeys");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListKeysResponse::class,
+                operationId: 'listKeys',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListKeysResponse::class);
+        }
+    }
+
+    /**
      * Creates a new API Key for an account. Optionally provide `FriendlyName` to
      * label the key; the response includes its secret, which is returned only when
      * the key is first created.

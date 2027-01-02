@@ -178,4 +178,104 @@ class ConferencesNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists conferences belonging to the specified account. Filter results by
+     * creation or update date, friendly name, or status, and use the page parameters
+     * to navigate the results.
+     *
+     * Retrieve a list of conferences belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Conference resource(s) to read.
+     * @param string|null $dateCreated
+     *   Only include conferences that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences
+     *   that were created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read conferences that were created on or
+     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read
+     *   conferences that were created on or after midnight of this date.
+     * @param string|null $dateCreated_2
+     *   Only include conferences that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences
+     *   that were created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read conferences that were created on or
+     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read
+     *   conferences that were created on or after midnight of this date.
+     * @param string|null $dateCreated_3
+     *   Only include conferences that were created on this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences
+     *   that were created on this date. You can also specify an inequality, such as
+     *   `DateCreated<=YYYY-MM-DD`, to read conferences that were created on or
+     *   before midnight of this date, and `DateCreated>=YYYY-MM-DD` to read
+     *   conferences that were created on or after midnight of this date.
+     * @param string|null $dateUpdated
+     *   Only include conferences that were last updated on this date. Specify a date
+     *   as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences
+     *   that were last updated on this date. You can also specify an inequality,
+     *   such as `DateUpdated<=YYYY-MM-DD`, to read conferences that were last
+     *   updated on or before midnight of this date, and `DateUpdated>=YYYY-MM-DD` to
+     *   read conferences that were last updated on or after midnight of this date.
+     * @param string|null $dateUpdated_2
+     *   Only include conferences that were last updated on this date. Specify a date
+     *   as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences
+     *   that were last updated on this date. You can also specify an inequality,
+     *   such as `DateUpdated<=YYYY-MM-DD`, to read conferences that were last
+     *   updated on or before midnight of this date, and `DateUpdated>=YYYY-MM-DD` to
+     *   read conferences that were last updated on or after midnight of this date.
+     * @param string|null $dateUpdated_3
+     *   Only include conferences that were last updated on this date. Specify a date
+     *   as `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only conferences
+     *   that were last updated on this date. You can also specify an inequality,
+     *   such as `DateUpdated<=YYYY-MM-DD`, to read conferences that were last
+     *   updated on or before midnight of this date, and `DateUpdated>=YYYY-MM-DD` to
+     *   read conferences that were last updated on or after midnight of this date.
+     * @param string|null $friendlyName
+     *   The string that identifies the Conference resources to read.
+     * @param ConferenceEnumStatus|string|null $status
+     *   The status of the resources to read. Can be: `init`, `in-progress`, or
+     *   `completed`. Starting from September 30th, 2026, the default is
+     *   `in-progress`. To read completed conferences, set `Status` to `completed`.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountConference>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string|null $dateCreated = null,
+        string|null $dateCreated_2 = null,
+        string|null $dateCreated_3 = null,
+        string|null $dateUpdated = null,
+        string|null $dateUpdated_2 = null,
+        string|null $dateUpdated_3 = null,
+        string|null $friendlyName = null,
+        ConferenceEnumStatus|string|null $status = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from Conferences::listConferencesPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $dateCreated,
+            $dateCreated_2,
+            $dateCreated_3,
+            $dateUpdated,
+            $dateUpdated_2,
+            $dateUpdated_3,
+            $friendlyName,
+            $status,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

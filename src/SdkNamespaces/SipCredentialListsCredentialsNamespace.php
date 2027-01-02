@@ -53,6 +53,44 @@ class SipCredentialListsCredentialsNamespace
         );
     }
     /**
+     * Lists the credentials in a specified SIP credential list. Use `PageSize`,
+     * `Page`, and `PageToken` to control pagination through the results.
+     *
+     * Retrieve a list of credentials.
+     *
+     * @param string $accountSid
+     *   The unique id of the Account that is responsible for this resource.
+     * @param string $credentialListSid
+     *   The unique id that identifies the credential list that contains the desired
+     *   credentials.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSipSipCredentialListSipCredential>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $credentialListSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from SipCredentialListsCredentials::listSipCredentialListsCredentialsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $credentialListSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Creates a SIP credential in the specified credential list. Supply `Username`
      * and `Password`; the username can be up to 32 characters, and the password must
      * meet the documented length and complexity requirements. The response includes

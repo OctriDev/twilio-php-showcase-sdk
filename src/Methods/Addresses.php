@@ -9,5 +9,6 @@ namespace OctridevTwilio;
 
 class Addresses
 {
+    use AddressesAccountsMethods;
     use AddressesMethods;
 }

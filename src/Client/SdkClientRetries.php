@@ -10,9 +10,10 @@ namespace OctridevTwilio;
 trait SdkClientRetries
 {
     /**
-     * An attempt that produced no response may already have been applied, so a
-     * non-idempotent method is repeated only with a key sent to an operation
-     * that declares the server deduplicates on it.
+     * An attempt without a response, or with that of a failed gateway, may
+     * already have been applied, so a non-idempotent method is repeated only
+     * with a key sent to an operation that declares the server deduplicates
+     * on it.
      */
     private static function mayRepeatRequest(string $method, string $operationId, ?string $idempotencyKey): bool
     {
@@ -22,31 +23,33 @@ trait SdkClientRetries
         return false;
     }
 
-    /** @param list<int> $retryOn */
-    private static function shouldRetry(string $method, int $status, array $retryOn): bool
+    /** The seconds to wait before a failed response is asked for again, or null when it is final. */
+    private static function retryDelay(RetryConfig $retry, int $attempt, SdkRawResponse $raw, bool $repeatable): ?float
     {
-        if (!in_array($status, $retryOn, true)) {
-            return false;
+        if ($attempt >= $retry->maxAttempts || !in_array($raw->statusCode, $retry->retryOn, true)) {
+            return null;
         }
-        if (in_array($method, self::IDEMPOTENT_METHODS, true)) {
-            return true;
+        if (!$repeatable && !in_array($raw->statusCode, self::ALWAYS_RETRYABLE, true)) {
+            return null;
         }
-        return in_array($status, self::ALWAYS_RETRYABLE, true);
+        $asked = SdkHttpError::retryAfterSeconds($raw->headers['retry-after'] ?? null);
+        if ($asked === null || $asked <= 0) {
+            return self::backoff($retry, $attempt);
+        }
+        return $asked <= max(self::MAX_RETRY_AFTER_SECONDS, $retry->maxBackoffSeconds) ? $asked : null;
     }
 
-    private static function sleepBackoff(RetryConfig $retry, int $attempt, ?string $retryAfter): void
+    private static function backoff(RetryConfig $retry, int $attempt): float
     {
-        $maxSec = $retry->maxBackoffSeconds;
-        $asked = SdkHttpError::retryAfterSeconds($retryAfter);
-        if ($asked !== null) {
-            $waitSec = min($asked, $maxSec);
-        } else {
-            $exponential = $retry->backoffSeconds * (2 ** ($attempt - 1));
-            $jitter = (mt_rand(0, 1000) / 1000.0) * $retry->backoffSeconds;
-            $waitSec = min($exponential + $jitter, $maxSec);
-        }
-        if ($waitSec > 0) {
-            usleep((int) round($waitSec * 1_000_000));
+        $exponential = $retry->backoffSeconds * (2 ** ($attempt - 1));
+        $jitter = (mt_rand(0, 1000) / 1000.0) * $retry->backoffSeconds;
+        return min($exponential + $jitter, $retry->maxBackoffSeconds);
+    }
+
+    private static function wait(float $seconds): void
+    {
+        if ($seconds > 0) {
+            usleep((int) round($seconds * 1_000_000));
         }
     }
 }

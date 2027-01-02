@@ -112,4 +112,188 @@ trait MessagesListMessagesMethods
             static fn() => SdkClient::typedData($sdkResponse, ListMessagesResponse::class),
         );
     }
+
+    /**
+     * Lists message resources associated with an account. Filter the results by
+     * recipient, sender, or sent date, and use the page parameters to navigate the
+     * list.
+     *
+     * Retrieve a list of Message resources associated with a Twilio Account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account)
+     *   associated with the Message resources.
+     * @param string|null $to
+     *   Filter by recipient. For example: Set this parameter to `+15558881111` to
+     *   retrieve a list of Message resources sent to `+15558881111`.
+     * @param string|null $from
+     *   Filter by sender. For example: Set this parameter to `+15552229999` to
+     *   retrieve a list of Message resources sent by `+15552229999`.
+     * @param \DateTimeInterface|string|null $dateSent
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param \DateTimeInterface|string|null $dateSent_2
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param \DateTimeInterface|string|null $dateSent_3
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountMessage>
+     */
+    public static function listMessagesPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $to = null,
+        string|null $from = null,
+        \DateTimeInterface|string|null $dateSent = null,
+        \DateTimeInterface|string|null $dateSent_2 = null,
+        \DateTimeInterface|string|null $dateSent_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Messages.json';
+        $_page = self::listMessages(
+            $clientConfig,
+            $accountSid,
+            $to,
+            $from,
+            $dateSent,
+            $dateSent_2,
+            $dateSent_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->messages ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listMessages");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListMessagesResponse::class,
+                operationId: 'listMessages',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListMessagesResponse::class);
+        }
+    }
+
+    /**
+     * Lists message resources associated with an account. Filter the results by
+     * recipient, sender, or sent date, and use the page parameters to navigate the
+     * list.
+     *
+     * Retrieve a list of Message resources associated with a Twilio Account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account)
+     *   associated with the Message resources.
+     * @param string|null $to
+     *   Filter by recipient. For example: Set this parameter to `+15558881111` to
+     *   retrieve a list of Message resources sent to `+15558881111`.
+     * @param string|null $from
+     *   Filter by sender. For example: Set this parameter to `+15552229999` to
+     *   retrieve a list of Message resources sent by `+15552229999`.
+     * @param \DateTimeInterface|string|null $dateSent
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param \DateTimeInterface|string|null $dateSent_2
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param \DateTimeInterface|string|null $dateSent_3
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,array{data:ListMessagesResponse,items:list<ApiV2010AccountMessage>,hasMore:bool}>
+     */
+
+    public static function listMessagesPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $to = null,
+        string|null $from = null,
+        \DateTimeInterface|string|null $dateSent = null,
+        \DateTimeInterface|string|null $dateSent_2 = null,
+        \DateTimeInterface|string|null $dateSent_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Messages.json';
+        $_page = self::listMessages(
+            $clientConfig,
+            $accountSid,
+            $to,
+            $from,
+            $dateSent,
+            $dateSent_2,
+            $dateSent_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->messages ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listMessages");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListMessagesResponse::class,
+                operationId: 'listMessages',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListMessagesResponse::class);
+        }
+    }
 }

@@ -151,4 +151,39 @@ class ConnectAppsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists Connect Apps belonging to the specified account. Use the page parameters
+     * to navigate through the account's Connect Apps.
+     *
+     * Retrieve a list of connect-apps belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the ConnectApp resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountConnectApp>
+     */
+    public function listPaginated(
+        string $accountSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from ConnectApps::listConnectAppsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

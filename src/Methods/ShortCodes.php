@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class ShortCodes
 {
     use ShortCodesMethods;
+    use ShortCodesAccountsMethods;
 }

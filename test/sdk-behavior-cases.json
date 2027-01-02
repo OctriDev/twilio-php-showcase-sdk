@@ -73,6 +73,7 @@
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "query-serialization"
       ],
       "request": {
@@ -364,6 +365,7 @@
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -667,6 +669,7 @@
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -774,6 +777,7 @@
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -859,6 +863,83 @@
     },
     {
       "id": "behavior-12",
+      "operationId": "listAvailablePhoneNumbers",
+      "kinds": [
+        "auth-application",
+        "json-response",
+        "path-serialization",
+        "query-serialization"
+      ],
+      "request": {
+        "method": "GET",
+        "pathTemplate": "/2010-04-01/Accounts/{AccountSid}/AvailablePhoneNumbers.json",
+        "pathParameters": {
+          "AccountSid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "query": [
+          {
+            "name": "PageSize",
+            "style": "form",
+            "explode": true,
+            "value": 1,
+            "serialized": "1"
+          },
+          {
+            "name": "Page",
+            "style": "form",
+            "explode": true,
+            "value": 0,
+            "serialized": "0"
+          },
+          {
+            "name": "PageToken",
+            "style": "form",
+            "explode": true,
+            "value": "PageToken",
+            "serialized": "PageToken"
+          }
+        ],
+        "headers": {},
+        "bodyKind": null,
+        "contentType": null,
+        "security": [
+          {
+            "accountSid_authToken": []
+          }
+        ]
+      },
+      "expect": {
+        "method": "GET",
+        "path": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/AvailablePhoneNumbers.json",
+        "query": "PageSize=1&Page=0&PageToken=PageToken",
+        "url": "https://behavior.test/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/AvailablePhoneNumbers.json?PageSize=1&Page=0&PageToken=PageToken",
+        "headers": {
+          "authorization": "Basic YmVoYXZpb3ItdXNlcjpiZWhhdmlvci1wYXNzd29yZA=="
+        },
+        "bodyText": null,
+        "multipartFields": null
+      },
+      "response": {
+        "kind": "json",
+        "status": 200,
+        "mediaType": "application/json",
+        "body": "{\"countries\":[{\"country_code\":\"country_code\",\"country\":\"country\",\"uri\":\"https://example.com\",\"beta\":false,\"subresource_uris\":{}}],\"uri\":\"https://example.com\"}",
+        "value": {
+          "countries": [
+            {
+              "country_code": "country_code",
+              "country": "country",
+              "uri": "https://example.com",
+              "beta": false,
+              "subresource_uris": {}
+            }
+          ],
+          "uri": "https://example.com"
+        }
+      }
+    },
+    {
+      "id": "behavior-13",
       "operationId": "listAvailablePhoneNumbersLocal",
       "kinds": [
         "auth-application",
@@ -1082,11 +1163,12 @@
       }
     },
     {
-      "id": "behavior-13",
+      "id": "behavior-14",
       "operationId": "listCalls",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -1257,11 +1339,12 @@
       }
     },
     {
-      "id": "behavior-14",
+      "id": "behavior-15",
       "operationId": "listCallsEvents",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -1339,7 +1422,7 @@
       }
     },
     {
-      "id": "behavior-15",
+      "id": "behavior-16",
       "operationId": "fetchCallsNotifications",
       "kinds": [
         "auth-application",
@@ -1402,11 +1485,12 @@
       }
     },
     {
-      "id": "behavior-16",
+      "id": "behavior-17",
       "operationId": "listCallsNotifications",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -1524,7 +1608,7 @@
       }
     },
     {
-      "id": "behavior-17",
+      "id": "behavior-18",
       "operationId": "createCallsRecordings",
       "kinds": [
         "auth-application",
@@ -1601,11 +1685,12 @@
       }
     },
     {
-      "id": "behavior-18",
+      "id": "behavior-19",
       "operationId": "listCallsRecordings",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -1720,7 +1805,7 @@
       }
     },
     {
-      "id": "behavior-19",
+      "id": "behavior-20",
       "operationId": "updateCallsRecordings",
       "kinds": [
         "auth-application",
@@ -1792,7 +1877,7 @@
       }
     },
     {
-      "id": "behavior-20",
+      "id": "behavior-21",
       "operationId": "deleteCallsRecordings",
       "kinds": [
         "auth-application",
@@ -1837,11 +1922,12 @@
       }
     },
     {
-      "id": "behavior-21",
+      "id": "behavior-22",
       "operationId": "listConferences",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -1984,7 +2070,7 @@
       }
     },
     {
-      "id": "behavior-22",
+      "id": "behavior-23",
       "operationId": "updateConferencesRecordings",
       "kinds": [
         "auth-application",
@@ -2054,7 +2140,7 @@
       }
     },
     {
-      "id": "behavior-23",
+      "id": "behavior-24",
       "operationId": "fetchIncomingPhoneNumbersAssignedAddOnsExtensions",
       "kinds": [
         "auth-application",
@@ -2110,11 +2196,12 @@
       }
     },
     {
-      "id": "behavior-24",
+      "id": "behavior-25",
       "operationId": "listIncomingPhoneNumbersAssignedAddOnsExtensions",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -2200,11 +2287,12 @@
       }
     },
     {
-      "id": "behavior-25",
+      "id": "behavior-26",
       "operationId": "listMessages",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -2334,11 +2422,12 @@
       }
     },
     {
-      "id": "behavior-26",
+      "id": "behavior-27",
       "operationId": "listOutgoingCallerIds",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -2434,7 +2523,7 @@
       }
     },
     {
-      "id": "behavior-27",
+      "id": "behavior-28",
       "operationId": "fetchRecordings",
       "kinds": [
         "auth-application",
@@ -2507,11 +2596,12 @@
       }
     },
     {
-      "id": "behavior-28",
+      "id": "behavior-29",
       "operationId": "listRecordings",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],
@@ -2647,7 +2737,7 @@
       }
     },
     {
-      "id": "behavior-29",
+      "id": "behavior-30",
       "operationId": "deleteRecordingsAddOnResultsPayloads",
       "kinds": [
         "auth-application",
@@ -2693,7 +2783,7 @@
       }
     },
     {
-      "id": "behavior-30",
+      "id": "behavior-31",
       "operationId": "fetchRecordingsAddOnResultsPayloadsData",
       "kinds": [
         "auth-application",
@@ -2739,11 +2829,12 @@
       }
     },
     {
-      "id": "behavior-31",
+      "id": "behavior-32",
       "operationId": "listUsageTriggers",
       "kinds": [
         "auth-application",
         "json-response",
+        "pagination",
         "path-serialization",
         "query-serialization"
       ],

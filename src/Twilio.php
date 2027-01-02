@@ -34,7 +34,7 @@ class Twilio
     public TranscriptionsNamespace $transcriptions;
     public UsageRecordsNamespace $usageRecords;
     public UsageTriggersNamespace $usageTriggers;
-    public function __construct(ClientConfig $clientConfig)
+    public function __construct(ClientConfig $clientConfig = new ClientConfig())
     {
         $this->clientConfig = $clientConfig;
         $this->accounts = new AccountsNamespace($clientConfig);

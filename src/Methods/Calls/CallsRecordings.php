@@ -10,5 +10,6 @@ namespace OctridevTwilio;
 class CallsRecordings
 {
     use CallsRecordingsJsonMethods;
+    use CallsRecordingsListCallsRecordingsMethods;
     use CallsRecordingsMethods;
 }

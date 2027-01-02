@@ -43,6 +43,8 @@ var_dump($result);
 
 Keep credentials outside source control. The quickstart reads them from the environment and the client sends each one only on the operations whose security requirement accepts its scheme.
 
+When you pass no credential at all, the client reads `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` from the environment.
+
 | Scheme | ClientAuthConfig field | Sent as |
 | --- | --- | --- |
 | accountSid_authToken | `accountSidAuthToken` | `Authorization: Basic …` |
@@ -52,7 +54,7 @@ Keep credentials outside source control. The quickstart reads them from the envi
 - Base URL: `https://api.twilio.com`.
 - Transport: cURL.
 - Timeout: 30,000 ms per attempt.
-- Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–8,000 ms backoff. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
+- Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–60,000 ms backoff. A `Retry-After` header is waited for up to 60 seconds; when the API asks for more, the error comes at once. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
 - Idempotency: enabled for `POST`, `PATCH` using `Idempotency-Key`.
 - Error telemetry: off. This build has no reporting endpoint and sends no error reports.
 
@@ -61,6 +63,16 @@ High-level operation methods return the typed response body directly. The low-le
 ## Examples
 
 They use the `client` of the quickstart.
+
+### Read a list
+
+The method with `Paginated` in its name asks for the next page when it needs one.
+
+```php
+foreach ($client->accounts->listPaginated() as $item) {
+    var_dump($item);
+}
+```
 
 ### Handle an error
 
@@ -123,6 +135,12 @@ Common statuses are reported as a subclass of `SdkHttpError`, so a handler can c
 
 When the API declares a model for an error response, the SDK decodes the body into it as `$error->data`; narrow it with `instanceof`. It is empty when the status declares no model or the body does not fit one. The raw body stays on the error either way, and `$error->decodeBody(ErrorModel::class)` decodes it into any `ErrorModel` by hand.
 
+## Pagination
+
+53 operations expose generated pagination helpers. Each operation has a `Paginated` companion that returns a lazy `Generator`.
+
+Pagination follows the cursor, offset, page-number, or next-URL contract declared by the OpenAPI operation. It stops when the API signals completion and does not prefetch the entire collection.
+
 ## Project layout and API discovery
 
 - Operation implementations are grouped under `src/Methods/`.
@@ -138,6 +156,19 @@ When the API declares a model for an error response, the SDK decodes the body in
 - [Support](https://support.twilio.com)
 - [Terms of service](https://www.twilio.com/legal/tos)
 - [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)
+
+## Command-line client
+
+Build and run the generated command surface with Composer:
+
+```sh
+vendor/bin/octridev-twilio-cli --help
+```
+
+Each operation is a command. A list prints one page, a stream each event as it
+comes, and `--output-file` saves a download. Set
+`OCTRIDEV_TWILIO_BASE_URL` to override the base URL.
+The credentials come from `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN`, or as one JSON text from `OCTRIDEV_TWILIO_AUTH`.
 
 <!-- sdk-studio-mock-tests -->
 ## Local mock-server tests

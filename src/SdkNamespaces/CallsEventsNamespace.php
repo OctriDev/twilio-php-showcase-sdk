@@ -52,4 +52,42 @@ class CallsEventsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists the events recorded for a specific call. Use `AccountSid` and `CallSid`
+     * to identify the account and call, and use the page parameters to navigate the
+     * results.
+     *
+     * Retrieve a list of all events for a call.
+     *
+     * @param string $accountSid
+     *   The unique SID identifier of the Account.
+     * @param string $callSid
+     *   The unique SID identifier of the Call.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountCallCallEvent>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $callSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from CallsEvents::listCallsEventsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $callSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

@@ -51,4 +51,41 @@ class AddressesDependentPhoneNumbersNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists phone numbers that depend on a specified address in an account. Use the
+     * account and address SIDs to scope the results, and use the page parameters to
+     * navigate the list.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the DependentPhoneNumber resources to read.
+     * @param string $addressSid
+     *   The SID of the Address resource associated with the phone number.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountAddressDependentPhoneNumber>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $addressSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from AddressesDependentPhoneNumbers::listAddressesDependentPhoneNumbersPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $addressSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

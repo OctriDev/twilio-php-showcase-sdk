@@ -130,4 +130,48 @@ class OutgoingCallerIdsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists outgoing caller IDs belonging to an account. Filter the results by
+     * `PhoneNumber` or `FriendlyName`, and use the page parameters to retrieve
+     * results across multiple pages. `PageSize` defaults to 50 and can be set up to 1000.
+     *
+     * Retrieve a list of outgoing-caller-ids belonging to the account used to make
+     * the request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the OutgoingCallerId resources to read.
+     * @param string|null $phoneNumber
+     *   The phone number of the OutgoingCallerId resources to read.
+     * @param string|null $friendlyName
+     *   The string that identifies the OutgoingCallerId resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountOutgoingCallerId>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string|null $phoneNumber = null,
+        string|null $friendlyName = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from OutgoingCallerIds::listOutgoingCallerIdsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $phoneNumber,
+            $friendlyName,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

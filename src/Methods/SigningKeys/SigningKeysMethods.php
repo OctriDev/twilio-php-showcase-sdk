@@ -101,6 +101,100 @@ trait SigningKeysMethods
     }
 
     /**
+     * Lists signing keys for an account. Use the paging parameters to control which
+     * results are returned and to continue through the paginated list. The response
+     * includes signing key records and page metadata.
+     *
+     * @param string $accountSid
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSigningKey>
+     */
+    public static function listSigningKeysPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/SigningKeys.json';
+        $_page = self::listSigningKeys($clientConfig, $accountSid, $pageSize, $page, $pageToken, $requestOptions);
+        while (true) {
+            $_items = $_page->signingKeys ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listSigningKeys");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListSigningKeysResponse::class,
+                operationId: 'listSigningKeys',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListSigningKeysResponse::class);
+        }
+    }
+
+    /**
+     * Lists signing keys for an account. Use the paging parameters to control which
+     * results are returned and to continue through the paginated list. The response
+     * includes signing key records and page metadata.
+     *
+     * @param string $accountSid
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,array{data:ListSigningKeysResponse,items:list<ApiV2010AccountSigningKey>,hasMore:bool}>
+     */
+
+    public static function listSigningKeysPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/SigningKeys.json';
+        $_page = self::listSigningKeys($clientConfig, $accountSid, $pageSize, $page, $pageToken, $requestOptions);
+        while (true) {
+            $_items = $_page->signingKeys ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listSigningKeys");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListSigningKeysResponse::class,
+                operationId: 'listSigningKeys',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListSigningKeysResponse::class);
+        }
+    }
+
+    /**
      * Retrieves a specific signing key from an account. Use `AccountSid` and `Sid`
      * to identify the account and signing key; both identifiers must match their
      * documented SID formats.

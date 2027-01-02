@@ -151,6 +151,70 @@ class CallsRecordingsNamespace
         );
     }
     /**
+     * Lists recordings associated with a specific call. Use the date filters to
+     * narrow the results to recordings created on or around a given date, and use
+     * the page parameters to navigate the list.
+     *
+     * Retrieve a list of recordings belonging to the call used to make the request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Recording resources to read.
+     * @param string $callSid
+     *   The [Call](https://www.twilio.com/docs/voice/api/call-resource) SID of the
+     *   resources to read.
+     * @param string|null $dateCreated
+     *   The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return
+     *   recordings generated at or before midnight on a given date, and
+     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight
+     *   on a date.
+     * @param string|null $dateCreated_2
+     *   The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return
+     *   recordings generated at or before midnight on a given date, and
+     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight
+     *   on a date.
+     * @param string|null $dateCreated_3
+     *   The `date_created` value, specified as `YYYY-MM-DD`, of the resources to
+     *   read. You can also specify inequality: `DateCreated<=YYYY-MM-DD` will return
+     *   recordings generated at or before midnight on a given date, and
+     *   `DateCreated>=YYYY-MM-DD` returns recordings generated at or after midnight
+     *   on a date.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountCallCallRecording>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $callSid,
+        string|null $dateCreated = null,
+        string|null $dateCreated_2 = null,
+        string|null $dateCreated_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from CallsRecordings::listCallsRecordingsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $callSid,
+            $dateCreated,
+            $dateCreated_2,
+            $dateCreated_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Updates the status or pause behavior of a recording associated with a call.
      * Supply the required `Status` field to pause, stop, or resume the recording,
      * and use `Twilio.CURRENT` as the recording identifier to target the current

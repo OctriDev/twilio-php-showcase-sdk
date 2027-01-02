@@ -9,6 +9,21 @@ namespace OctridevTwilio;
 
 trait SdkClientAuth
 {
+    /**
+     * What to set when the API refuses a request that carried no credential.
+     *
+     * @param list<string> $headers
+     */
+    private static function credentialAdvice(int $status, array $headers, string $url): ?string
+    {
+        $signed = count(self::withoutCredentialHeaders($headers)) < count($headers)
+            || self::withoutCredentialQuery($url) !== $url;
+        if ($signed || !in_array($status, [401, 403], true)) {
+            return null;
+        }
+        return 'The request carried no credential. Set $config->auth->accountSidAuthToken, or TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN in the environment.';
+    }
+
     /** Whether the caller configured the credential this scheme reads. */
     private static function hasCredential(?ClientAuthConfig $auth, string $scheme): bool
     {
@@ -63,24 +78,53 @@ trait SdkClientAuth
         return $selected !== null && in_array($scheme, $selected, true);
     }
 
+    /** The credentials in the environment variables this API names. */
+    private static function environmentAuth(): ClientAuthConfig
+    {
+        $auth = new ClientAuthConfig();
+        $username = getenv('TWILIO_ACCOUNT_SID');
+        $password = getenv('TWILIO_AUTH_TOKEN');
+        if ($username && $password) {
+            $auth->accountSidAuthToken = new BasicCredentials($username, $password);
+        }
+        return $auth;
+    }
+
+    /**
+     * What the caller configured, or what the environment holds when they gave
+     * no credential at all, neither to the client nor to this call.
+     *
+     * @param array<mixed> $callHeaders
+     */
+    private static function authFor(ClientConfig $cfg, array $callHeaders): ClientAuthConfig
+    {
+        $auth = $cfg->auth ?? new ClientAuthConfig();
+        $sent = array_map(strtolower(...), array_keys([...($auth->headers ?? []), ...$callHeaders]));
+        $fields = get_object_vars($auth);
+        unset($fields['headers']);
+        if (array_filter($fields) !== [] || array_intersect($sent, array_diff(self::CREDENTIAL_HEADERS, ['cookie'])) !== []) {
+            return $auth;
+        }
+        $found = self::environmentAuth();
+        $found->headers = $auth->headers;
+        return $found;
+    }
+
     /**
      * Resolves all configured auth into [headers, queryParams]. OAuth2 fetch
      * happens here, before the retry loop starts.
      *
+     * @param array<mixed> $callHeaders
      * @return array{0: array<string,string>, 1: array<string,mixed>}
      */
-    private static function resolveAuth(ClientConfig $cfg, string $operationId = ''): array
+    private static function resolveAuth(ClientConfig $cfg, string $operationId = '', array $callHeaders = []): array
     {
+        $auth = self::authFor($cfg, $callHeaders);
         $headers = [];
         $query = [];
         // Refusal comes first: an operation this package cannot satisfy must
         // fail even when the caller configured no credentials at all.
-        $selected = $operationId === '' ? null : self::selectAuthAlternative($operationId, $cfg->auth);
-
-        $auth = $cfg->auth;
-        if ($auth === null) {
-            return [$headers, $query];
-        }
+        $selected = $operationId === '' ? null : self::selectAuthAlternative($operationId, $auth);
 
         if (self::authApplies($selected, "accountSid_authToken") && $auth->accountSidAuthToken !== null) {
             $raw = $auth->accountSidAuthToken->username . ":" . $auth->accountSidAuthToken->password;

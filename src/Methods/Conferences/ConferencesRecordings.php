@@ -9,5 +9,6 @@ namespace OctridevTwilio;
 
 class ConferencesRecordings
 {
+    use ConferencesRecordingsJsonMethods;
     use ConferencesRecordingsMethods;
 }

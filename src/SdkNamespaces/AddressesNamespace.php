@@ -133,6 +133,55 @@ class AddressesNamespace
         );
     }
     /**
+     * Lists address resources associated with a specific account. Filter the results
+     * by customer name, friendly name, emergency-calling status, or ISO country
+     * code, and use the pagination parameters to navigate the results.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   is responsible for the Address resource to read.
+     * @param string|null $customerName
+     *   The `customer_name` of the Address resources to read.
+     * @param string|null $friendlyName
+     *   The string that identifies the Address resources to read.
+     * @param bool|null $emergencyEnabled
+     *   Whether the address can be associated to a number for emergency calling.
+     * @param string|null $isoCountry
+     *   The ISO country code of the Address resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountAddress>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string|null $customerName = null,
+        string|null $friendlyName = null,
+        bool|null $emergencyEnabled = null,
+        string|null $isoCountry = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from Addresses::listAddressesPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $customerName,
+            $friendlyName,
+            $emergencyEnabled,
+            $isoCountry,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Deletes a specific address resource associated with an account. Supply the
      * account SID and address SID to identify the address to remove.
      *

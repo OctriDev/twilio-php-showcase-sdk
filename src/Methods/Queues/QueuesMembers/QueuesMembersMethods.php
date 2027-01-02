@@ -189,4 +189,126 @@ trait QueuesMembersMethods
             static fn() => SdkClient::typedData($sdkResponse, ListQueuesMembersResponse::class),
         );
     }
+
+    /**
+     * Lists members of a specific queue. Use the page parameters to navigate the
+     * results and review each member's call, position, and wait time.
+     *
+     * Retrieve the members of the queue
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Member resource(s) to read.
+     * @param string $queueSid
+     *   The SID of the Queue in which to find the members
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountQueueMember>
+     */
+    public static function listQueuesMembersPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $queueSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Queues/' . SdkClient::encodePathSegment($queueSid, 'QueueSid') . '/Members.json';
+        $_page = self::listQueuesMembers(
+            $clientConfig,
+            $accountSid,
+            $queueSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->queueMembers ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listQueuesMembers");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListQueuesMembersResponse::class,
+                operationId: 'listQueuesMembers',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListQueuesMembersResponse::class);
+        }
+    }
+
+    /**
+     * Lists members of a specific queue. Use the page parameters to navigate the
+     * results and review each member's call, position, and wait time.
+     *
+     * Retrieve the members of the queue
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Member resource(s) to read.
+     * @param string $queueSid
+     *   The SID of the Queue in which to find the members
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,array{data:ListQueuesMembersResponse,items:list<ApiV2010AccountQueueMember>,hasMore:bool}>
+     */
+
+    public static function listQueuesMembersPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $queueSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Queues/' . SdkClient::encodePathSegment($queueSid, 'QueueSid') . '/Members.json';
+        $_page = self::listQueuesMembers(
+            $clientConfig,
+            $accountSid,
+            $queueSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->queueMembers ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listQueuesMembers");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListQueuesMembersResponse::class,
+                operationId: 'listQueuesMembers',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListQueuesMembersResponse::class);
+        }
+    }
 }

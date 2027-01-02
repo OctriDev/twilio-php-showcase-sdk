@@ -156,6 +156,45 @@ class ApplicationsNamespace
         );
     }
     /**
+     * Lists application resources created by a specific account. Filter the results
+     * by `FriendlyName`, and use the pagination parameters to navigate the list.
+     *
+     * Retrieve a list of applications representing an application within the
+     * requesting account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Application resources to read.
+     * @param string|null $friendlyName
+     *   The string that identifies the Application resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountApplication>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string|null $friendlyName = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from Applications::listApplicationsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $friendlyName,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Delete the application by the specified application sid
      *
      * @param string $accountSid

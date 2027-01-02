@@ -9,5 +9,6 @@ namespace OctridevTwilio;
 
 class SipDomainsAuthCallsIpAccessControlListMappings
 {
+    use SipDomainsAuthCallsIpAccessControlListMappingsJsonMethods;
     use SipDomainsAuthCallsIpAccessControlListMappingsMethods;
 }

@@ -268,6 +268,61 @@ class IncomingPhoneNumbersNamespace
         );
     }
     /**
+     * Lists incoming phone numbers belonging to an account. Filter the results by
+     * beta status, friendly name, phone number, or origin, and use the page
+     * parameters to navigate the list.
+     *
+     * Retrieve a list of incoming-phone-numbers belonging to the account used to
+     * make the request.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the IncomingPhoneNumber resources to read.
+     * @param bool|null $beta
+     *   Whether to include phone numbers new to the Twilio platform. Can be: `true`
+     *   or `false` and the default is `true`.
+     * @param string|null $friendlyName
+     *   A string that identifies the IncomingPhoneNumber resources to read.
+     * @param string|null $phoneNumber
+     *   The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param string|null $origin
+     *   Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountIncomingPhoneNumber>
+     */
+    public function listPaginated(
+        string $accountSid,
+        bool|null $beta = null,
+        string|null $friendlyName = null,
+        string|null $phoneNumber = null,
+        string|null $origin = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from IncomingPhoneNumbers::listIncomingPhoneNumbersPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $beta,
+            $friendlyName,
+            $phoneNumber,
+            $origin,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Creates a new incoming phone number by purchasing it for an account. Configure
      * optional SMS and voice handling settings in the form-encoded body. An
      * application SID takes precedence over the corresponding URL settings.
@@ -460,6 +515,58 @@ class IncomingPhoneNumbersNamespace
         ?RequestOptions $requestOptions = null,
     ): ListIncomingPhoneNumbersLocalResponse {
         return IncomingPhoneNumbers::listIncomingPhoneNumbersLocal(
+            $this->clientConfig,
+            $accountSid,
+            $beta,
+            $friendlyName,
+            $phoneNumber,
+            $origin,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
+     * Lists local incoming phone numbers available to an account. Use the filters to
+     * narrow results by name, phone number, or origin, and the paging parameters to
+     * select a page of results.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the resources to read.
+     * @param bool|null $beta
+     *   Whether to include phone numbers new to the Twilio platform. Can be: `true`
+     *   or `false` and the default is `true`.
+     * @param string|null $friendlyName
+     *   A string that identifies the resources to read.
+     * @param string|null $phoneNumber
+     *   The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param string|null $origin
+     *   Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal>
+     */
+    public function listLocalPaginated(
+        string $accountSid,
+        bool|null $beta = null,
+        string|null $friendlyName = null,
+        string|null $phoneNumber = null,
+        string|null $origin = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from IncomingPhoneNumbers::listIncomingPhoneNumbersLocalPaginated(
             $this->clientConfig,
             $accountSid,
             $beta,
@@ -669,6 +776,58 @@ class IncomingPhoneNumbersNamespace
         );
     }
     /**
+     * Lists mobile incoming phone numbers available to an account. Use the filters
+     * to narrow results by name, phone number, or origin, and the paging parameters
+     * to select a page of results.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the resources to read.
+     * @param bool|null $beta
+     *   Whether to include phone numbers new to the Twilio platform. Can be: `true`
+     *   or `false` and the default is `true`.
+     * @param string|null $friendlyName
+     *   A string that identifies the resources to read.
+     * @param string|null $phoneNumber
+     *   The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param string|null $origin
+     *   Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile>
+     */
+    public function listMobilePaginated(
+        string $accountSid,
+        bool|null $beta = null,
+        string|null $friendlyName = null,
+        string|null $phoneNumber = null,
+        string|null $origin = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from IncomingPhoneNumbers::listIncomingPhoneNumbersMobilePaginated(
+            $this->clientConfig,
+            $accountSid,
+            $beta,
+            $friendlyName,
+            $phoneNumber,
+            $origin,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Creates a mobile incoming phone number for an account. Supply `PhoneNumber` in
      * E.164 format and configure optional voice, SMS, and callback settings as
      * needed. The response includes the created phone number resource and its SID.
@@ -852,6 +1011,58 @@ class IncomingPhoneNumbersNamespace
         ?RequestOptions $requestOptions = null,
     ): ListIncomingPhoneNumbersTollFreeResponse {
         return IncomingPhoneNumbers::listIncomingPhoneNumbersTollFree(
+            $this->clientConfig,
+            $accountSid,
+            $beta,
+            $friendlyName,
+            $phoneNumber,
+            $origin,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
+     * Lists toll-free incoming phone numbers available to an account. Use the
+     * filters to narrow results by name, phone number, or origin, and the paging
+     * parameters to select a page of results.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the resources to read.
+     * @param bool|null $beta
+     *   Whether to include phone numbers new to the Twilio platform. Can be: `true`
+     *   or `false` and the default is `true`.
+     * @param string|null $friendlyName
+     *   A string that identifies the resources to read.
+     * @param string|null $phoneNumber
+     *   The phone numbers of the IncomingPhoneNumber resources to read. You can
+     *   specify partial numbers and use '*' as a wildcard for any digit.
+     * @param string|null $origin
+     *   Whether to include phone numbers based on their origin. Can be: `twilio` or
+     *   `hosted`. By default, phone numbers of all origin are included.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree>
+     */
+    public function listTollFreePaginated(
+        string $accountSid,
+        bool|null $beta = null,
+        string|null $friendlyName = null,
+        string|null $phoneNumber = null,
+        string|null $origin = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from IncomingPhoneNumbers::listIncomingPhoneNumbersTollFreePaginated(
             $this->clientConfig,
             $accountSid,
             $beta,

@@ -110,7 +110,7 @@ class RetryConfig
     /** @var list<int> */
     public array $retryOn = [408, 425, 429, 500, 502, 503, 504];
     public float $backoffSeconds = 0.5;
-    public float $maxBackoffSeconds = 8.0;
+    public float $maxBackoffSeconds = 60.0;
 }
 
 /** Controls Idempotency-Key generation, so a retried write is not executed twice. */

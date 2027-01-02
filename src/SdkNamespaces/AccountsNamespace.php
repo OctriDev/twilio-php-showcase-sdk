@@ -68,6 +68,47 @@ class AccountsNamespace
         );
     }
     /**
+     * Lists account resources associated with the account used to make the request.
+     * Filter by exact `FriendlyName` or by `Status`, and use `PageSize`, `Page`, and
+     * `PageToken` to control pagination.
+     *
+     * Retrieves a collection of Accounts belonging to the account used to make the
+     * request
+     *
+     * @param string|null $friendlyName
+     *   Only return the Account resources with friendly names that exactly match
+     *   this name.
+     * @param AccountEnumStatus|string|null $status
+     *   Only return Account resources with the given status. Can be `closed`,
+     *   `suspended` or `active`.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010Account>
+     */
+    public function listPaginated(
+        string|null $friendlyName = null,
+        AccountEnumStatus|string|null $status = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from Accounts::listAccountsPaginated(
+            $this->clientConfig,
+            $friendlyName,
+            $status,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Retrieves a specific account by its Account SID. Supply `Sid` as a
      * 34-character account identifier beginning with `AC` followed by 32 hexadecimal
      * characters.

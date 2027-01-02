@@ -9,5 +9,6 @@ namespace OctridevTwilio;
 
 class SipCredentialListsCredentials
 {
+    use SipCredentialListsCredentialsJsonMethods;
     use SipCredentialListsCredentialsMethods;
 }

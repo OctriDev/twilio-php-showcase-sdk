@@ -212,4 +212,58 @@ class UsageTriggersNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists usage triggers belonging to an account. Filter the results by
+     * recurrence, trigger field, or usage category, and use the page parameters to
+     * navigate the results. The response includes pagination metadata and the
+     * matching usage triggers.
+     *
+     * Retrieve a list of usage-triggers belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageTrigger resources to read.
+     * @param UsageTriggerEnumRecurring|string|null $recurring
+     *   The frequency of recurring UsageTriggers to read. Can be: `daily`,
+     *   `monthly`, or `yearly` to read recurring UsageTriggers. An empty value or a
+     *   value of `alltime` reads non-recurring UsageTriggers.
+     * @param UsageTriggerEnumTriggerField|string|null $triggerBy
+     *   The trigger field of the UsageTriggers to read. Can be: `count`, `usage`, or
+     *   `price` as described in the [UsageRecords
+     *   documentation](https://www.twilio.com/docs/usage/api/usage-record#usage-count-price).
+     * @param string|null $usageCategory
+     *   The usage category of the UsageTriggers to read. Must be a supported [usage
+     *   categories](https://www.twilio.com/docs/usage/api/usage-record#usage-categories).
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageTrigger>
+     */
+    public function listPaginated(
+        string $accountSid,
+        UsageTriggerEnumRecurring|string|null $recurring = null,
+        UsageTriggerEnumTriggerField|string|null $triggerBy = null,
+        string|null $usageCategory = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageTriggers::listUsageTriggersPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $recurring,
+            $triggerBy,
+            $usageCategory,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

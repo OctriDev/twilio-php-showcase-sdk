@@ -146,7 +146,7 @@ trait SdkClientBodies
         } elseif ($form && $body instanceof \JsonSerializable) {
             // A model sent as a form is its fields, whichever body shape the
             // caller built.
-            $body = self::normalizeJson($body);
+            $body = self::fieldsOf($body);
         }
         if (str_starts_with(strtolower($contentType), 'multipart/form-data') && is_array($body)) {
             $boundary = 'octri-' . bin2hex(random_bytes(16));

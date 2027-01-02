@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class ConnectApps
 {
     use ConnectAppsMethods;
+    use ConnectAppsAccountsMethods;
 }
