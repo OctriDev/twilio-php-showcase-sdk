@@ -214,4 +214,131 @@ class AddressesDependentPhoneNumbers
             static fn() => SdkClient::typedData($sdkResponse, ListAddressesDependentPhoneNumbersResponse::class),
         );
     }
+
+    /**
+     * Lists phone numbers that depend on a specified address in an account. Use the
+     * account and address SIDs to scope the results, and use the page parameters to
+     * navigate the list.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the DependentPhoneNumber resources to read.
+     * @param string $addressSid
+     *   The SID of the Address resource associated with the phone number.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountAddressDependentPhoneNumber>
+     */
+    public static function listAddressesDependentPhoneNumbersPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $addressSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Addresses/' . SdkClient::encodePathSegment($addressSid, 'AddressSid') . '/DependentPhoneNumbers.json';
+        $_page = self::listAddressesDependentPhoneNumbers(
+            $clientConfig,
+            $accountSid,
+            $addressSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->dependentPhoneNumbers ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listAddressesDependentPhoneNumbers");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListAddressesDependentPhoneNumbersResponse::class,
+                operationId: 'listAddressesDependentPhoneNumbers',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListAddressesDependentPhoneNumbersResponse::class);
+        }
+    }
+
+    /**
+     * Lists phone numbers that depend on a specified address in an account. Use the
+     * account and address SIDs to scope the results, and use the page parameters to
+     * navigate the list.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the DependentPhoneNumber resources to read.
+     * @param string $addressSid
+     *   The SID of the Address resource associated with the phone number.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<
+     *     int,
+     *     array{
+     *         data:ListAddressesDependentPhoneNumbersResponse,
+     *         items:list<ApiV2010AccountAddressDependentPhoneNumber>,
+     *         hasMore:bool,
+     *     }
+     * >
+     */
+
+    public static function listAddressesDependentPhoneNumbersPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $addressSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Addresses/' . SdkClient::encodePathSegment($addressSid, 'AddressSid') . '/DependentPhoneNumbers.json';
+        $_page = self::listAddressesDependentPhoneNumbers(
+            $clientConfig,
+            $accountSid,
+            $addressSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->dependentPhoneNumbers ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listAddressesDependentPhoneNumbers");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListAddressesDependentPhoneNumbersResponse::class,
+                operationId: 'listAddressesDependentPhoneNumbers',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListAddressesDependentPhoneNumbersResponse::class);
+        }
+    }
 }

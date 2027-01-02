@@ -125,4 +125,69 @@ class MessagesMediaNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists media resources associated with a specific message. Filter the results
+     * by creation date and use the page parameters to navigate the list.
+     *
+     * Read a list of Media resources associated with a specific Message resource
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   is associated with the Media resources.
+     * @param string $messageSid
+     *   The SID of the Message resource that is associated with the Media resources.
+     * @param \DateTimeInterface|string|null $dateCreated
+     *   Only include Media resources that were created on this date. Specify a date
+     *   as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
+     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
+     *   created on or after midnight of this date.
+     * @param \DateTimeInterface|string|null $dateCreated_2
+     *   Only include Media resources that were created on this date. Specify a date
+     *   as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
+     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
+     *   created on or after midnight of this date.
+     * @param \DateTimeInterface|string|null $dateCreated_3
+     *   Only include Media resources that were created on this date. Specify a date
+     *   as `YYYY-MM-DD` in GMT, for example: `2009-07-06`, to read Media that were
+     *   created on this date. You can also specify an inequality, such as
+     *   `StartTime<=YYYY-MM-DD`, to read Media that were created on or before
+     *   midnight of this date, and `StartTime>=YYYY-MM-DD` to read Media that were
+     *   created on or after midnight of this date.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountMessageMedia>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $messageSid,
+        \DateTimeInterface|string|null $dateCreated = null,
+        \DateTimeInterface|string|null $dateCreated_2 = null,
+        \DateTimeInterface|string|null $dateCreated_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from MessagesMedia::listMessagesMediaPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $messageSid,
+            $dateCreated,
+            $dateCreated_2,
+            $dateCreated_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

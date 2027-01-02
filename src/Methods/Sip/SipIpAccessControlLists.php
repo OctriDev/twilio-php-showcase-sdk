@@ -9,5 +9,6 @@ namespace OctridevTwilio;
 
 class SipIpAccessControlLists
 {
+    use SipIpAccessControlListsAccountsMethods;
     use SipIpAccessControlListsMethods;
 }

@@ -92,10 +92,12 @@ class SdkHttpError extends SdkError
         public string $body,
         public array $headers,
         public ?string $requestId = null,
+        ?string $advice = null,
     ) {
         $status = "HTTP {$statusCode}" . ($statusText === '' ? '' : ' ' . trim($statusText));
         $detail = self::errorDetail($body, $headers);
-        parent::__construct($detail === null ? $status : $status . ': ' . $detail);
+        $message = $detail === null ? $status : $status . ': ' . $detail;
+        parent::__construct($advice === null ? $message : rtrim($message, '.') . ". {$advice}");
     }
 
     public function statusCode(): ?int
@@ -141,6 +143,7 @@ class SdkHttpError extends SdkError
         array $headers,
         ?string $requestId = null,
         array $errors = [],
+        ?string $advice = null,
     ): self {
         $class = match (true) {
             $statusCode === 400 => SdkBadRequestError::class,
@@ -159,7 +162,7 @@ class SdkHttpError extends SdkError
                 ? $decoded['request_id']
                 : null;
         }
-        $error = new $class($statusCode, $statusText, $body, $headers, $requestId);
+        $error = new $class($statusCode, $statusText, $body, $headers, $requestId, $advice);
         $decode = $errors[$statusCode] ?? $errors[intdiv($statusCode, 100) . 'XX'] ?? $errors['default'] ?? null;
         if ($decode !== null) {
             try {

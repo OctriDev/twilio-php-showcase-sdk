@@ -645,4 +645,59 @@ class ConferencesParticipantsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists participants in a specific conference. Use `Muted`, `Hold`, and
+     * `Coaching` to filter participants by their current settings. Use `PageSize`,
+     * `Page`, and `PageToken` to paginate the results.
+     *
+     * Retrieve a list of participants belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Participant resources to read.
+     * @param string $conferenceSid
+     *   The SID of the conference with the participants to read.
+     * @param bool|null $muted
+     *   Whether to return only participants that are muted. Can be: `true` or
+     *   `false`.
+     * @param bool|null $hold
+     *   Whether to return only participants that are on hold. Can be: `true` or
+     *   `false`.
+     * @param bool|null $coaching
+     *   Whether to return only participants who are coaching another call. Can be:
+     *   `true` or `false`.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountConferenceParticipant>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $conferenceSid,
+        bool|null $muted = null,
+        bool|null $hold = null,
+        bool|null $coaching = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from ConferencesParticipants::listConferencesParticipantsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $conferenceSid,
+            $muted,
+            $hold,
+            $coaching,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

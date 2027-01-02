@@ -91,4 +91,50 @@ class IncomingPhoneNumbersAssignedAddOnsExtensionsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists Extensions for an assigned Add-on on an incoming phone number. Use the
+     * account, phone number, and assigned Add-on SIDs to scope the list, and the
+     * paging parameters to select a page of results.
+     *
+     * Retrieve a list of Extensions for the Assigned Add-on.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the resources to read.
+     * @param string $resourceSid
+     *   The SID of the Phone Number to which the Add-on is assigned.
+     * @param string $assignedAddOnSid
+     *   The SID that uniquely identifies the assigned Add-on installation.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<
+     *     int,
+     *     ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnIncomingPhoneNumberAssignedAddOnExtension
+     * >
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $resourceSid,
+        string $assignedAddOnSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from IncomingPhoneNumbersAssignedAddOnsExtensions::listIncomingPhoneNumbersAssignedAddOnsExtensionsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $resourceSid,
+            $assignedAddOnSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

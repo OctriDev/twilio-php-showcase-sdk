@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class MessagesMedia
 {
     use MessagesMediaMethods;
+    use MessagesMediaJsonMethods;
 }

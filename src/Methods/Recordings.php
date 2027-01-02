@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class Recordings
 {
     use RecordingsMethods;
+    use RecordingsAccountsMethods;
 }

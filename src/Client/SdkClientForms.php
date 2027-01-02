@@ -9,6 +9,28 @@ namespace OctridevTwilio;
 
 trait SdkClientForms
 {
+    /** The fields of a form, or the value itself where it has none. */
+    private static function fieldsOf(mixed $form): mixed
+    {
+        $fields = self::formField($form);
+        $fields = is_object($fields) ? get_object_vars($fields) : $fields;
+        return is_array($fields) ? array_map(self::formField(...), $fields) : $fields;
+    }
+
+    /** A field as a part takes it. What is an object stays one: a JSON part sends an empty one as {}. */
+    private static function formField(mixed $value): mixed
+    {
+        if ($value instanceof \JsonSerializable) {
+            return self::formField($value->jsonSerialize());
+        }
+        if (is_array($value) && array_is_list($value)) {
+            return array_map(self::formField(...), $value);
+        }
+        return $value instanceof \DateTimeInterface || $value instanceof \BackedEnum
+            ? self::normalizeJson($value)
+            : $value;
+    }
+
     /**
      * A model's wire fields, its binary ones as files.
      *
@@ -16,7 +38,7 @@ trait SdkClientForms
      */
     private static function formFields(SdkFormValue $form): array
     {
-        $fields = self::normalizeJson($form->value);
+        $fields = self::fieldsOf($form->value);
         if (!is_array($fields)) {
             return [];
         }

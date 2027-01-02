@@ -126,6 +126,50 @@ class RecordingsAddOnResultsPayloadsNamespace
         );
     }
     /**
+     * Lists payloads belonging to an AddOnResult for a recording. Use `PageSize` and
+     * `PageToken` to control which payloads are returned and to navigate the
+     * paginated response.
+     *
+     * Retrieve a list of payloads belonging to the AddOnResult
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Recording AddOnResult Payload resources to read.
+     * @param string $referenceSid
+     *   The SID of the recording to which the AddOnResult resource that contains the
+     *   payloads to read belongs.
+     * @param string $addOnResultSid
+     *   The SID of the AddOnResult to which the payloads to read belongs.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $referenceSid,
+        string $addOnResultSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from RecordingsAddOnResultsPayloads::listRecordingsAddOnResultsPayloadsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $referenceSid,
+            $addOnResultSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Retrieves the stored data for a payload belonging to an AddOnResult for a
      * recording. Use the account, recording, result, and payload SIDs to identify
      * the data resource; the response provides a redirect to the stored payload

@@ -96,12 +96,10 @@
         "example": {
           "first_page_uri": "https://example.com",
           "end": 0,
-          "previous_page_uri": null,
           "contents": [],
           "uri": "https://example.com",
           "page_size": 50,
           "start": 0,
-          "next_page_uri": null,
           "page": 0
         },
         "bodyBase64": null,
@@ -311,12 +309,10 @@
         "example": {
           "first_page_uri": "https://example.com",
           "end": 0,
-          "previous_page_uri": null,
           "contents": [],
           "uri": "https://example.com",
           "page_size": 50,
           "start": 0,
-          "next_page_uri": null,
           "page": 0
         },
         "bodyBase64": null,
@@ -526,12 +522,10 @@
         "example": {
           "first_page_uri": "https://example.com",
           "end": 0,
-          "previous_page_uri": null,
           "contents": [],
           "uri": "https://example.com",
           "page_size": 50,
           "start": 0,
-          "next_page_uri": null,
           "page": 0
         },
         "bodyBase64": null,
@@ -1403,10 +1397,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -1583,10 +1575,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -1763,10 +1753,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -1943,10 +1931,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -2123,10 +2109,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -2303,10 +2287,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -2483,10 +2465,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -2663,10 +2643,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -2818,10 +2796,8 @@
               "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/Domains/SDaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/IpAccessControlListMappings/ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -3047,10 +3023,8 @@
               "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/IpAccessControlLists/ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/IpAddresses/IPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -3290,12 +3264,10 @@
             }
           ],
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "start": 0,
           "end": 0,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "uri": "https://example.com"
         },
         "bodyBase64": null,
@@ -3518,10 +3490,8 @@
           ],
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -3756,10 +3726,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "extensions": [
             {
               "sid": "XFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -4557,10 +4525,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "payloads": [
             {
               "sid": "XHaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -5372,10 +5338,8 @@
               "status": "in-use"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -5834,10 +5798,8 @@
               "status": "in-use"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -6296,10 +6258,8 @@
               "status": "in-use"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -6681,10 +6641,8 @@
               "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/SIP/IpAccessControlLists/ALaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -6883,12 +6841,10 @@
             }
           ],
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "start": 0,
           "end": 0,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "uri": "https://example.com"
         },
         "bodyBase64": null,
@@ -7098,10 +7054,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "short_codes": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -7252,10 +7206,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": "https://example.com",
           "page": 0,
           "page_size": 1,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_triggers": [
@@ -7563,10 +7515,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": "https://example.com",
           "page": 0,
           "page_size": 1,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com",
           "usage_records": [
@@ -7722,10 +7672,8 @@
           "start": 0,
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "uri": "https://example.com"
         },
         "bodyBase64": null,
@@ -8482,10 +8430,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "assigned_add_ons": [
             {
               "sid": "XEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -9104,10 +9050,8 @@
             }
           ],
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "uri": "https://example.com",
           "start": 0,
           "end": 0
@@ -11055,10 +10999,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "transcriptions": [
             {
@@ -11224,8 +11166,6 @@
         "example": {
           "participants": [],
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
-          "previous_page_uri": null,
           "uri": "https://example.com",
           "page": 0,
           "page_size": 50,
@@ -12079,10 +12019,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "add_on_results": [
             {
               "sid": "XRaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -12250,10 +12188,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "recordings": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -12658,10 +12594,8 @@
           ],
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -13162,10 +13096,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "recordings": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -13748,10 +13680,8 @@
               "uri": "/2010-04-01/Accounts/ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Messages/SMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -13864,10 +13794,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "queue_members": [
             {
               "queue_sid": "QUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -15827,10 +15755,8 @@
           ],
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -20245,10 +20171,8 @@
           ],
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": "https://example.com",
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": "https://example.com",
           "start": 0,
           "uri": "https://example.com"
         },
@@ -20557,10 +20481,8 @@
               "type": "local"
             }
           ],
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -20959,7 +20881,6 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "outgoing_caller_ids": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -20973,7 +20894,6 @@
           ],
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -21191,10 +21111,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 1,
-          "previous_page_uri": null,
           "start": 0,
           "transcriptions": [
             {
@@ -21361,8 +21279,6 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "previous_page_uri": null,
-          "next_page_uri": null,
           "notifications": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -21518,8 +21434,6 @@
           ],
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": "https://example.com",
-          "previous_page_uri": null,
           "page_size": 1,
           "page": 0,
           "start": 0,
@@ -21924,8 +21838,6 @@
         "example": {
           "conferences": [],
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
-          "previous_page_uri": null,
           "uri": "https://example.com",
           "page": 0,
           "page_size": 50,
@@ -22042,10 +21954,8 @@
           ],
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -22152,11 +22062,9 @@
           ],
           "first_page_uri": "https://example.com",
           "end": 0,
-          "previous_page_uri": null,
           "uri": "https://example.com",
           "page_size": 50,
           "start": 0,
-          "next_page_uri": null,
           "page": 0
         },
         "bodyBase64": null,
@@ -22411,10 +22319,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 1,
-          "previous_page_uri": null,
           "recordings": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -22611,10 +22517,8 @@
           ],
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": null,
           "page": 0,
           "page_size": 50,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -22936,10 +22840,8 @@
         "example": {
           "end": 1,
           "first_page_uri": "https://example.com",
-          "next_page_uri": "https://example.com",
           "page": 0,
           "page_size": 2,
-          "previous_page_uri": null,
           "messages": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -23411,10 +23313,8 @@
         "example": {
           "end": 0,
           "first_page_uri": "https://example.com",
-          "next_page_uri": "https://example.com",
           "page": 0,
           "page_size": 1,
-          "previous_page_uri": null,
           "queues": [
             {
               "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -23928,10 +23828,8 @@
           ],
           "end": 1,
           "first_page_uri": "https://example.com",
-          "next_page_uri": "https://example.com",
           "page": 0,
           "page_size": 2,
-          "previous_page_uri": null,
           "start": 0,
           "uri": "https://example.com"
         },
@@ -24403,11 +24301,9 @@
           ],
           "first_page_uri": "https://example.com",
           "end": 0,
-          "previous_page_uri": null,
           "uri": "https://example.com",
           "page_size": 50,
           "start": 0,
-          "next_page_uri": null,
           "page": 0
         },
         "bodyBase64": null,
@@ -28471,12 +28367,10 @@
         "example": {
           "first_page_uri": "https://example.com",
           "end": 0,
-          "previous_page_uri": null,
           "accounts": [],
           "uri": "https://example.com",
           "page_size": 50,
           "start": 0,
-          "next_page_uri": null,
           "page": 0
         },
         "bodyBase64": null,

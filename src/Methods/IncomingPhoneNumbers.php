@@ -11,7 +11,11 @@ class IncomingPhoneNumbers
 {
     use IncomingPhoneNumbersMethods;
     use IncomingPhoneNumbersAccountsMethods;
+    use IncomingPhoneNumbersCreateIncomingPhoneNumbersMethods;
     use IncomingPhoneNumbersLocalJsonMethods;
+    use IncomingPhoneNumbersCreateIncomingPhoneNumbersLocalMethods;
     use IncomingPhoneNumbersMobileJsonMethods;
+    use IncomingPhoneNumbersCreateIncomingPhoneNumbersMobileMethods;
     use IncomingPhoneNumbersTollFreeJsonMethods;
+    use IncomingPhoneNumbersCreateIncomingPhoneNumbersTollFreeMethods;
 }

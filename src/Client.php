@@ -93,9 +93,9 @@ require_once __DIR__ . '/Client/SdkClientTelemetry.php';
 require_once __DIR__ . '/Client/SdkClientHeaders.php';
 require_once __DIR__ . '/Client/SdkClientBuildHeaders.php';
 require_once __DIR__ . '/Client/SdkClientUrls.php';
+require_once __DIR__ . '/Client/SdkClientAuth.php';
 require_once __DIR__ . '/Client/SdkClientModels.php';
 require_once __DIR__ . '/Client/SdkClientValues.php';
-require_once __DIR__ . '/Client/SdkClientAuth.php';
 require_once __DIR__ . '/Client/SdkClientBodies.php';
 require_once __DIR__ . '/Client/SdkClientForms.php';
 require_once __DIR__ . '/Client/SdkClientTransport.php';
@@ -116,9 +116,9 @@ class SdkClient
     use SdkClientHeaders;
     use SdkClientBuildHeaders;
     use SdkClientUrls;
+    use SdkClientAuth;
     use SdkClientModels;
     use SdkClientValues;
-    use SdkClientAuth;
     use SdkClientBodies;
     use SdkClientForms;
     use SdkClientTransport;
@@ -132,6 +132,12 @@ class SdkClient
 
     private const IDEMPOTENT_METHODS = ['GET', 'HEAD', 'PUT', 'DELETE', 'OPTIONS'];
     private const ALWAYS_RETRYABLE = [429, 503];
+
+    /**
+     * A Retry-After is waited for up to this long, or up to the client's own
+     * longest backoff where that is longer.
+     */
+    private const MAX_RETRY_AFTER_SECONDS = 60;
     private const REDIRECT_STATUSES = [301, 302, 303, 307, 308];
     private const MAX_REDIRECTS = 5;
     /**

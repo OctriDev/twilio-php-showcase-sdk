@@ -110,4 +110,42 @@ class RecordingsTranscriptionsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists transcriptions associated with a specific recording. Use `PageSize`,
+     * `Page`, and `PageToken` to control pagination; `PageSize` defaults to 50 when
+     * omitted.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Transcription resources to read.
+     * @param string $recordingSid
+     *   The SID of the [Recording](https://www.twilio.com/docs/voice/api/recording)
+     *   that created the transcriptions to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountRecordingRecordingTranscription>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $recordingSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from RecordingsTranscriptions::listRecordingsTranscriptionsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $recordingSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

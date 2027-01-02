@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class Queues
 {
     use QueuesMethods;
+    use QueuesAccountsMethods;
 }

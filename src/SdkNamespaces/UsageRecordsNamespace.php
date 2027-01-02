@@ -79,6 +79,70 @@ class UsageRecordsNamespace
         );
     }
     /**
+     * Lists usage records for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and
+     * `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     *
+     * Retrieve a list of usage-records belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecord>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Lists all-time usage records for the account identified by `AccountSid`. Use
      * `Category`, `StartDate`, and `EndDate` to filter the records, and
      * `IncludeSubaccounts` to control whether usage from subaccounts is included.
@@ -140,6 +204,67 @@ class UsageRecordsNamespace
         );
     }
     /**
+     * Lists all-time usage records for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and
+     * `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordAllTime>
+     */
+    public function listAllTimePaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsAllTimePaginated(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Lists daily usage records for the account identified by `AccountSid`. Use
      * `Category`, `StartDate`, and `EndDate` to filter the records, and
      * `IncludeSubaccounts` to control whether usage from subaccounts is included.
@@ -188,6 +313,67 @@ class UsageRecordsNamespace
         ?RequestOptions $requestOptions = null,
     ): ListUsageRecordsDailyResponse {
         return UsageRecords::listUsageRecordsDaily(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
+     * Lists daily usage records for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and
+     * `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordDaily>
+     */
+    public function listDailyPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsDailyPaginated(
             $this->clientConfig,
             $accountSid,
             $category,
@@ -263,6 +449,68 @@ class UsageRecordsNamespace
         );
     }
     /**
+     * Lists usage records for the previous month for the account identified by
+     * `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to filter the
+     * records, and `IncludeSubaccounts` to control whether usage from subaccounts is
+     * included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordLastMonth>
+     */
+    public function listLastMonthPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsLastMonthPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Lists monthly usage records for the account identified by `AccountSid`. Use
      * `Category`, `StartDate`, and `EndDate` to filter the records, and
      * `IncludeSubaccounts` to control whether usage from subaccounts is included.
@@ -311,6 +559,67 @@ class UsageRecordsNamespace
         ?RequestOptions $requestOptions = null,
     ): ListUsageRecordsMonthlyResponse {
         return UsageRecords::listUsageRecordsMonthly(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
+     * Lists monthly usage records for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and
+     * `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordMonthly>
+     */
+    public function listMonthlyPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsMonthlyPaginated(
             $this->clientConfig,
             $accountSid,
             $category,
@@ -386,6 +695,68 @@ class UsageRecordsNamespace
         );
     }
     /**
+     * Lists usage records for the current month for the account identified by
+     * `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to filter the
+     * records, and `IncludeSubaccounts` to control whether usage from subaccounts is
+     * included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordThisMonth>
+     */
+    public function listThisMonthPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsThisMonthPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Lists usage records for the current day for the account identified by
      * `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to filter the
      * records, and `IncludeSubaccounts` to control whether usage from subaccounts is
@@ -435,6 +806,68 @@ class UsageRecordsNamespace
         ?RequestOptions $requestOptions = null,
     ): ListUsageRecordsTodayResponse {
         return UsageRecords::listUsageRecordsToday(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
+     * Lists usage records for the current day for the account identified by
+     * `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to filter the
+     * records, and `IncludeSubaccounts` to control whether usage from subaccounts is
+     * included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordToday>
+     */
+    public function listTodayPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsTodayPaginated(
             $this->clientConfig,
             $accountSid,
             $category,
@@ -509,6 +942,67 @@ class UsageRecordsNamespace
         );
     }
     /**
+     * Lists yearly usage records for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and
+     * `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordYearly>
+     */
+    public function listYearlyPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsYearlyPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Lists usage records for the previous day for the account identified by
      * `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to filter the
      * records, and `IncludeSubaccounts` to control whether usage from subaccounts is
@@ -558,6 +1052,68 @@ class UsageRecordsNamespace
         ?RequestOptions $requestOptions = null,
     ): ListUsageRecordsYesterdayResponse {
         return UsageRecords::listUsageRecordsYesterday(
+            $this->clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
+     * Lists usage records for the previous day for the account identified by
+     * `AccountSid`. Use `Category`, `StartDate`, and `EndDate` to filter the
+     * records, and `IncludeSubaccounts` to control whether usage from subaccounts is
+     * included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordYesterday>
+     */
+    public function listYesterdayPaginated(
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from UsageRecords::listUsageRecordsYesterdayPaginated(
             $this->clientConfig,
             $accountSid,
             $category,

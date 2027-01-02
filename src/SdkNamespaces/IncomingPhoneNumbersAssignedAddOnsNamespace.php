@@ -111,6 +111,45 @@ class IncomingPhoneNumbersAssignedAddOnsNamespace
         );
     }
     /**
+     * Lists add-on installations assigned to an incoming phone number. Use the
+     * account SID and phone number SID to scope the results, and use the page
+     * parameters to navigate the list.
+     *
+     * Retrieve a list of Add-on installations currently assigned to this Number.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the resources to read.
+     * @param string $resourceSid
+     *   The SID of the Phone Number to which the Add-on is assigned.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $resourceSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from IncomingPhoneNumbersAssignedAddOns::listIncomingPhoneNumbersAssignedAddOnsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $resourceSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Assign an Add-on installation to the Number specified.
      *
      * @param string $accountSid

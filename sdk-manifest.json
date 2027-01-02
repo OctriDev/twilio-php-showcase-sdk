@@ -80503,6 +80503,995 @@
     ]
   },
   "cli": {
-    "enabled": false
+    "enabled": true,
+    "entryPoint": {
+      "kind": "composer-bin",
+      "source": "bin/octridev-twilio-cli",
+      "executable": "octridev-twilio-cli",
+      "run": "vendor/bin/octridev-twilio-cli"
+    },
+    "commands": [
+      {
+        "name": "create-accounts",
+        "operationId": "createAccounts",
+        "summary": "Create a new Twilio Subaccount from the account making the request"
+      },
+      {
+        "name": "list-accounts",
+        "operationId": "listAccounts",
+        "summary": "Lists account resources associated with the account used to make the request."
+      },
+      {
+        "name": "fetch-accounts",
+        "operationId": "fetchAccounts",
+        "summary": "Retrieves a specific account by its Account SID."
+      },
+      {
+        "name": "update-accounts",
+        "operationId": "updateAccounts",
+        "summary": "Updates properties of a specific account."
+      },
+      {
+        "name": "create-addresses",
+        "operationId": "createAddresses",
+        "summary": "Creates an address resource for a specific account."
+      },
+      {
+        "name": "list-addresses",
+        "operationId": "listAddresses",
+        "summary": "Lists address resources associated with a specific account."
+      },
+      {
+        "name": "delete-addresses",
+        "operationId": "deleteAddresses",
+        "summary": "Deletes a specific address resource associated with an account."
+      },
+      {
+        "name": "fetch-addresses",
+        "operationId": "fetchAddresses",
+        "summary": "Retrieves a specific address resource associated with an account. Supply the account SID and address SID to identify the resource."
+      },
+      {
+        "name": "update-addresses",
+        "operationId": "updateAddresses",
+        "summary": "Updates properties of a specific address resource."
+      },
+      {
+        "name": "create-applications",
+        "operationId": "createApplications",
+        "summary": "Creates a new application within an account."
+      },
+      {
+        "name": "list-applications",
+        "operationId": "listApplications",
+        "summary": "Lists application resources created by a specific account."
+      },
+      {
+        "name": "delete-applications",
+        "operationId": "deleteApplications",
+        "summary": "Delete the application by the specified application sid"
+      },
+      {
+        "name": "fetch-applications",
+        "operationId": "fetchApplications",
+        "summary": "Retrieves an application from an account by its SID."
+      },
+      {
+        "name": "update-applications",
+        "operationId": "updateApplications",
+        "summary": "Updates the properties of an existing application."
+      },
+      {
+        "name": "fetch-authorized-connect-apps",
+        "operationId": "fetchAuthorizedConnectApps",
+        "summary": "Retrieves an authorized Connect App for an account."
+      },
+      {
+        "name": "list-authorized-connect-apps",
+        "operationId": "listAuthorizedConnectApps",
+        "summary": "Lists the Connect Apps authorized for an account."
+      },
+      {
+        "name": "list-available-phone-numbers",
+        "operationId": "listAvailablePhoneNumbers",
+        "summary": "Lists the countries for which phone numbers are available to an account."
+      },
+      {
+        "name": "fetch-available-phone-numbers",
+        "operationId": "fetchAvailablePhoneNumbers",
+        "summary": "Retrieves available phone number information for a specific country."
+      },
+      {
+        "name": "list-available-phone-numbers-local",
+        "operationId": "listAvailablePhoneNumbersLocal",
+        "summary": "Lists available local phone numbers in a specified country."
+      },
+      {
+        "name": "list-available-phone-numbers-machine-to-machine",
+        "operationId": "listAvailablePhoneNumbersMachineToMachine",
+        "summary": "Lists available machine-to-machine phone numbers in a specified country."
+      },
+      {
+        "name": "list-available-phone-numbers-mobile",
+        "operationId": "listAvailablePhoneNumbersMobile",
+        "summary": "Lists available mobile phone numbers in a specified country."
+      },
+      {
+        "name": "list-available-phone-numbers-national",
+        "operationId": "listAvailablePhoneNumbersNational",
+        "summary": "Lists available national phone numbers in a specified country."
+      },
+      {
+        "name": "list-available-phone-numbers-shared-cost",
+        "operationId": "listAvailablePhoneNumbersSharedCost",
+        "summary": "Lists available shared-cost phone numbers in a specified country."
+      },
+      {
+        "name": "list-available-phone-numbers-toll-free",
+        "operationId": "listAvailablePhoneNumbersTollFree",
+        "summary": "Lists available toll-free phone numbers in a specified country."
+      },
+      {
+        "name": "list-available-phone-numbers-voip",
+        "operationId": "listAvailablePhoneNumbersVoip",
+        "summary": "Lists available VoIP phone numbers in a specified country."
+      },
+      {
+        "name": "fetch-balance",
+        "operationId": "fetchBalance",
+        "summary": "Retrieves the balance for a specified account."
+      },
+      {
+        "name": "create-calls",
+        "operationId": "createCalls",
+        "summary": "Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections"
+      },
+      {
+        "name": "list-calls",
+        "operationId": "listCalls",
+        "summary": "Lists calls made to and from a specified account."
+      },
+      {
+        "name": "delete-calls",
+        "operationId": "deleteCalls",
+        "summary": "Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and Account Portal logs."
+      },
+      {
+        "name": "fetch-calls",
+        "operationId": "fetchCalls",
+        "summary": "Retrieves a specific call from an account."
+      },
+      {
+        "name": "update-calls",
+        "operationId": "updateCalls",
+        "summary": "Updates a call by redirecting it to new TwiML instructions or by terminating it."
+      },
+      {
+        "name": "list-calls-events",
+        "operationId": "listCallsEvents",
+        "summary": "Lists the events recorded for a specific call."
+      },
+      {
+        "name": "fetch-calls-notifications",
+        "operationId": "fetchCallsNotifications",
+        "summary": "Retrieves a notification associated with a specific call."
+      },
+      {
+        "name": "list-calls-notifications",
+        "operationId": "listCallsNotifications",
+        "summary": "Lists notifications associated with a specific call."
+      },
+      {
+        "name": "create-calls-recordings",
+        "operationId": "createCallsRecordings",
+        "summary": "Creates a recording for a specific call."
+      },
+      {
+        "name": "list-calls-recordings",
+        "operationId": "listCallsRecordings",
+        "summary": "Lists recordings associated with a specific call."
+      },
+      {
+        "name": "update-calls-recordings",
+        "operationId": "updateCallsRecordings",
+        "summary": "Updates the status or pause behavior of a recording associated with a call."
+      },
+      {
+        "name": "fetch-calls-recordings",
+        "operationId": "fetchCallsRecordings",
+        "summary": "Retrieves a specific recording associated with a call."
+      },
+      {
+        "name": "delete-calls-recordings",
+        "operationId": "deleteCallsRecordings",
+        "summary": "Deletes a recording associated with a specific call from the account."
+      },
+      {
+        "name": "fetch-conferences",
+        "operationId": "fetchConferences",
+        "summary": "Retrieves a specific conference for an account."
+      },
+      {
+        "name": "update-conferences",
+        "operationId": "updateConferences",
+        "summary": "Updates a conference's status or announcement configuration."
+      },
+      {
+        "name": "list-conferences",
+        "operationId": "listConferences",
+        "summary": "Lists conferences belonging to the specified account."
+      },
+      {
+        "name": "list-conferences-recordings",
+        "operationId": "listConferencesRecordings",
+        "summary": "Lists recordings associated with a conference."
+      },
+      {
+        "name": "update-conferences-recordings",
+        "operationId": "updateConferencesRecordings",
+        "summary": "Updates the status of a conference recording and, when pausing it, can control how the pause is recorded."
+      },
+      {
+        "name": "fetch-conferences-recordings",
+        "operationId": "fetchConferencesRecordings",
+        "summary": "Retrieves a specific recording associated with a conference."
+      },
+      {
+        "name": "delete-conferences-recordings",
+        "operationId": "deleteConferencesRecordings",
+        "summary": "Deletes a recording associated with a conference from the account."
+      },
+      {
+        "name": "fetch-connect-apps",
+        "operationId": "fetchConnectApps",
+        "summary": "Retrieves a specific Connect App belonging to an account."
+      },
+      {
+        "name": "update-connect-apps",
+        "operationId": "updateConnectApps",
+        "summary": "Updates the configuration of a Connect App belonging to an account."
+      },
+      {
+        "name": "delete-connect-apps",
+        "operationId": "deleteConnectApps",
+        "summary": "Deletes a Connect App belonging to an account. Provide the account and Connect App identifiers to specify the resource to remove."
+      },
+      {
+        "name": "list-connect-apps",
+        "operationId": "listConnectApps",
+        "summary": "Lists Connect Apps belonging to the specified account. Use the page parameters to navigate through the account's Connect Apps."
+      },
+      {
+        "name": "list-addresses-dependent-phone-numbers",
+        "operationId": "listAddressesDependentPhoneNumbers",
+        "summary": "Lists phone numbers that depend on a specified address in an account."
+      },
+      {
+        "name": "update-incoming-phone-numbers",
+        "operationId": "updateIncomingPhoneNumbers",
+        "summary": "Updates the configuration of an incoming phone number."
+      },
+      {
+        "name": "fetch-incoming-phone-numbers",
+        "operationId": "fetchIncomingPhoneNumbers",
+        "summary": "Retrieves an incoming phone number belonging to an account."
+      },
+      {
+        "name": "delete-incoming-phone-numbers",
+        "operationId": "deleteIncomingPhoneNumbers",
+        "summary": "Delete a phone-numbers belonging to the account used to make the request."
+      },
+      {
+        "name": "list-incoming-phone-numbers",
+        "operationId": "listIncomingPhoneNumbers",
+        "summary": "Lists incoming phone numbers belonging to an account."
+      },
+      {
+        "name": "create-incoming-phone-numbers",
+        "operationId": "createIncomingPhoneNumbers",
+        "summary": "Creates a new incoming phone number by purchasing it for an account."
+      },
+      {
+        "name": "fetch-incoming-phone-numbers-assigned-add-ons",
+        "operationId": "fetchIncomingPhoneNumbersAssignedAddOns",
+        "summary": "Retrieves an add-on installation assigned to an incoming phone number."
+      },
+      {
+        "name": "delete-incoming-phone-numbers-assigned-add-ons",
+        "operationId": "deleteIncomingPhoneNumbersAssignedAddOns",
+        "summary": "Remove the assignment of an Add-on installation from the Number specified."
+      },
+      {
+        "name": "list-incoming-phone-numbers-assigned-add-ons",
+        "operationId": "listIncomingPhoneNumbersAssignedAddOns",
+        "summary": "Lists add-on installations assigned to an incoming phone number."
+      },
+      {
+        "name": "create-incoming-phone-numbers-assigned-add-ons",
+        "operationId": "createIncomingPhoneNumbersAssignedAddOns",
+        "summary": "Assign an Add-on installation to the Number specified."
+      },
+      {
+        "name": "fetch-incoming-phone-numbers-assigned-add-ons-extensions",
+        "operationId": "fetchIncomingPhoneNumbersAssignedAddOnsExtensions",
+        "summary": "Retrieves an Extension for an assigned Add-on on an incoming phone number."
+      },
+      {
+        "name": "list-incoming-phone-numbers-assigned-add-ons-extensions",
+        "operationId": "listIncomingPhoneNumbersAssignedAddOnsExtensions",
+        "summary": "Lists Extensions for an assigned Add-on on an incoming phone number."
+      },
+      {
+        "name": "list-incoming-phone-numbers-local",
+        "operationId": "listIncomingPhoneNumbersLocal",
+        "summary": "Lists local incoming phone numbers available to an account."
+      },
+      {
+        "name": "create-incoming-phone-numbers-local",
+        "operationId": "createIncomingPhoneNumbersLocal",
+        "summary": "Creates a local incoming phone number for an account."
+      },
+      {
+        "name": "list-incoming-phone-numbers-mobile",
+        "operationId": "listIncomingPhoneNumbersMobile",
+        "summary": "Lists mobile incoming phone numbers available to an account."
+      },
+      {
+        "name": "create-incoming-phone-numbers-mobile",
+        "operationId": "createIncomingPhoneNumbersMobile",
+        "summary": "Creates a mobile incoming phone number for an account."
+      },
+      {
+        "name": "list-incoming-phone-numbers-toll-free",
+        "operationId": "listIncomingPhoneNumbersTollFree",
+        "summary": "Lists toll-free incoming phone numbers available to an account."
+      },
+      {
+        "name": "create-incoming-phone-numbers-toll-free",
+        "operationId": "createIncomingPhoneNumbersTollFree",
+        "summary": "Creates a toll-free incoming phone number for an account."
+      },
+      {
+        "name": "fetch-keys",
+        "operationId": "fetchKeys",
+        "summary": "Retrieves a Key resource from an account."
+      },
+      {
+        "name": "update-keys",
+        "operationId": "updateKeys",
+        "summary": "Updates the friendly name of a Key resource in an account."
+      },
+      {
+        "name": "delete-keys",
+        "operationId": "deleteKeys",
+        "summary": "Deletes a specific API Key from an account. Supply the account SID and the SID of the key you want to remove."
+      },
+      {
+        "name": "list-keys",
+        "operationId": "listKeys",
+        "summary": "Lists API Keys created by a specific account."
+      },
+      {
+        "name": "create-keys",
+        "operationId": "createKeys",
+        "summary": "Creates a new API Key for an account."
+      },
+      {
+        "name": "delete-messages-media",
+        "operationId": "deleteMessagesMedia",
+        "summary": "Deletes a specific media resource associated with a message."
+      },
+      {
+        "name": "fetch-messages-media",
+        "operationId": "fetchMessagesMedia",
+        "summary": "Retrieves a specific media resource associated with a message."
+      },
+      {
+        "name": "list-messages-media",
+        "operationId": "listMessagesMedia",
+        "summary": "Lists media resources associated with a specific message."
+      },
+      {
+        "name": "fetch-queues-members",
+        "operationId": "fetchQueuesMembers",
+        "summary": "Retrieves a specific member of a queue. Supply the account SID, queue SID, and call SID to identify the queue member."
+      },
+      {
+        "name": "update-queues-members",
+        "operationId": "updateQueuesMembers",
+        "summary": "Dequeues a specific member and starts the call's execution at the supplied URL."
+      },
+      {
+        "name": "list-queues-members",
+        "operationId": "listQueuesMembers",
+        "summary": "Lists members of a specific queue."
+      },
+      {
+        "name": "create-messages",
+        "operationId": "createMessages",
+        "summary": "Creates and sends a message to a phone number or channel address."
+      },
+      {
+        "name": "list-messages",
+        "operationId": "listMessages",
+        "summary": "Lists message resources associated with an account."
+      },
+      {
+        "name": "delete-messages",
+        "operationId": "deleteMessages",
+        "summary": "Deletes a Message resource from an account."
+      },
+      {
+        "name": "fetch-messages",
+        "operationId": "fetchMessages",
+        "summary": "Retrieves a specific Message resource belonging to an account."
+      },
+      {
+        "name": "update-messages",
+        "operationId": "updateMessages",
+        "summary": "Updates a Message resource to change its body or cancel a message that has not yet been sent."
+      },
+      {
+        "name": "create-messages-feedback",
+        "operationId": "createMessagesFeedback",
+        "summary": "Creates Message Feedback to record whether the recipient performed a tracked action associated with a message."
+      },
+      {
+        "name": "create-signing-keys",
+        "operationId": "createSigningKeys",
+        "summary": "Create a new Signing Key for the account making the request."
+      },
+      {
+        "name": "list-signing-keys",
+        "operationId": "listSigningKeys",
+        "summary": "Lists signing keys for an account."
+      },
+      {
+        "name": "fetch-notifications",
+        "operationId": "fetchNotifications",
+        "summary": "Retrieves a notification belonging to an account."
+      },
+      {
+        "name": "list-notifications",
+        "operationId": "listNotifications",
+        "summary": "Lists notifications belonging to an account."
+      },
+      {
+        "name": "fetch-outgoing-caller-ids",
+        "operationId": "fetchOutgoingCallerIds",
+        "summary": "Retrieves an outgoing caller ID belonging to an account."
+      },
+      {
+        "name": "update-outgoing-caller-ids",
+        "operationId": "updateOutgoingCallerIds",
+        "summary": "Updates the friendly name of an outgoing caller ID resource."
+      },
+      {
+        "name": "delete-outgoing-caller-ids",
+        "operationId": "deleteOutgoingCallerIds",
+        "summary": "Deletes an outgoing caller ID resource from an account."
+      },
+      {
+        "name": "list-outgoing-caller-ids",
+        "operationId": "listOutgoingCallerIds",
+        "summary": "Lists outgoing caller IDs belonging to an account."
+      },
+      {
+        "name": "create-validation-requests",
+        "operationId": "createValidationRequests",
+        "summary": "Creates a caller ID validation request for an account by initiating a verification call to a phone number."
+      },
+      {
+        "name": "fetch-conferences-participants",
+        "operationId": "fetchConferencesParticipants",
+        "summary": "Retrieves a participant in a specific conference."
+      },
+      {
+        "name": "update-conferences-participants",
+        "operationId": "updateConferencesParticipants",
+        "summary": "Updates configurable properties of a participant in a conference."
+      },
+      {
+        "name": "delete-conferences-participants",
+        "operationId": "deleteConferencesParticipants",
+        "summary": "Removes a participant from a conference."
+      },
+      {
+        "name": "create-conferences-participants",
+        "operationId": "createConferencesParticipants",
+        "summary": "Creates a participant in a conference by placing a call from `From` to `To`."
+      },
+      {
+        "name": "list-conferences-participants",
+        "operationId": "listConferencesParticipants",
+        "summary": "Lists participants in a specific conference."
+      },
+      {
+        "name": "create-calls-payments",
+        "operationId": "createCallsPayments",
+        "summary": "create an instance of payments. This will start a new payments session"
+      },
+      {
+        "name": "update-calls-payments",
+        "operationId": "updateCallsPayments",
+        "summary": "update an instance of payments with different phases of payment flows."
+      },
+      {
+        "name": "fetch-queues",
+        "operationId": "fetchQueues",
+        "summary": "Retrieves a queue identified by its SID. Use `AccountSid` and `Sid` to identify the account and queue to retrieve."
+      },
+      {
+        "name": "update-queues",
+        "operationId": "updateQueues",
+        "summary": "Updates the name or maximum size of a queue."
+      },
+      {
+        "name": "delete-queues",
+        "operationId": "deleteQueues",
+        "summary": "Deletes an empty queue from an account."
+      },
+      {
+        "name": "list-queues",
+        "operationId": "listQueues",
+        "summary": "Lists queues belonging to an account."
+      },
+      {
+        "name": "create-queues",
+        "operationId": "createQueues",
+        "summary": "Creates a queue for an account."
+      },
+      {
+        "name": "create-calls-transcriptions",
+        "operationId": "createCallsTranscriptions",
+        "summary": "Creates a realtime transcription for a call."
+      },
+      {
+        "name": "update-calls-transcriptions",
+        "operationId": "updateCallsTranscriptions",
+        "summary": "Stops a realtime transcription associated with a call."
+      },
+      {
+        "name": "fetch-recordings",
+        "operationId": "fetchRecordings",
+        "summary": "Retrieves a recording by its SID."
+      },
+      {
+        "name": "delete-recordings",
+        "operationId": "deleteRecordings",
+        "summary": "Deletes a recording from an account. Use `AccountSid` and `Sid` to identify the account and recording to remove."
+      },
+      {
+        "name": "list-recordings",
+        "operationId": "listRecordings",
+        "summary": "Lists recordings belonging to the account identified by `AccountSid`."
+      },
+      {
+        "name": "fetch-recordings-add-on-results",
+        "operationId": "fetchRecordingsAddOnResults",
+        "summary": "Retrieves an AddOnResult belonging to a recording."
+      },
+      {
+        "name": "delete-recordings-add-on-results",
+        "operationId": "deleteRecordingsAddOnResults",
+        "summary": "Deletes an AddOnResult associated with a recording and purges all payloads belonging to that result."
+      },
+      {
+        "name": "list-recordings-add-on-results",
+        "operationId": "listRecordingsAddOnResults",
+        "summary": "Lists AddOnResults belonging to a recording."
+      },
+      {
+        "name": "fetch-recordings-add-on-results-payloads",
+        "operationId": "fetchRecordingsAddOnResultsPayloads",
+        "summary": "Retrieves a payload belonging to an AddOnResult for a recording."
+      },
+      {
+        "name": "delete-recordings-add-on-results-payloads",
+        "operationId": "deleteRecordingsAddOnResultsPayloads",
+        "summary": "Delete a payload from the result along with all associated Data"
+      },
+      {
+        "name": "list-recordings-add-on-results-payloads",
+        "operationId": "listRecordingsAddOnResultsPayloads",
+        "summary": "Lists payloads belonging to an AddOnResult for a recording."
+      },
+      {
+        "name": "fetch-recordings-transcriptions",
+        "operationId": "fetchRecordingsTranscriptions",
+        "summary": "Retrieves a transcription created from a recording."
+      },
+      {
+        "name": "delete-recordings-transcriptions",
+        "operationId": "deleteRecordingsTranscriptions",
+        "summary": "Deletes a transcription created from a recording. Identify the transcription using the account, recording, and transcription SIDs."
+      },
+      {
+        "name": "list-recordings-transcriptions",
+        "operationId": "listRecordingsTranscriptions",
+        "summary": "Lists transcriptions associated with a specific recording."
+      },
+      {
+        "name": "fetch-short-codes",
+        "operationId": "fetchShortCodes",
+        "summary": "Retrieves a specific short code from an account."
+      },
+      {
+        "name": "update-short-codes",
+        "operationId": "updateShortCodes",
+        "summary": "Updates a short code's configuration for handling incoming SMS messages."
+      },
+      {
+        "name": "list-short-codes",
+        "operationId": "listShortCodes",
+        "summary": "Lists short codes belonging to an account."
+      },
+      {
+        "name": "fetch-signing-keys",
+        "operationId": "fetchSigningKeys",
+        "summary": "Retrieves a specific signing key from an account."
+      },
+      {
+        "name": "update-signing-keys",
+        "operationId": "updateSigningKeys",
+        "summary": "Updates the friendly name of a signing key."
+      },
+      {
+        "name": "delete-signing-keys",
+        "operationId": "deleteSigningKeys",
+        "summary": "Deletes a signing key from an account."
+      },
+      {
+        "name": "create-sip-domains-auth-calls-credential-list-mappings",
+        "operationId": "createSipDomainsAuthCallsCredentialListMappings",
+        "summary": "Creates a credential list mapping for calls on a SIP domain."
+      },
+      {
+        "name": "list-sip-domains-auth-calls-credential-list-mappings",
+        "operationId": "listSipDomainsAuthCallsCredentialListMappings",
+        "summary": "Lists credential list mappings for calls on a specific SIP domain."
+      },
+      {
+        "name": "fetch-sip-domains-auth-calls-credential-list-mappings",
+        "operationId": "fetchSipDomainsAuthCallsCredentialListMappings",
+        "summary": "Retrieves a specific credential list mapping for calls on a SIP domain."
+      },
+      {
+        "name": "delete-sip-domains-auth-calls-credential-list-mappings",
+        "operationId": "deleteSipDomainsAuthCallsCredentialListMappings",
+        "summary": "Delete a credential list mapping from the requested domain"
+      },
+      {
+        "name": "create-sip-domains-auth-calls-ip-access-control-list-mappings",
+        "operationId": "createSipDomainsAuthCallsIpAccessControlListMappings",
+        "summary": "Creates an IP Access Control List mapping for a SIP domain."
+      },
+      {
+        "name": "list-sip-domains-auth-calls-ip-access-control-list-mappings",
+        "operationId": "listSipDomainsAuthCallsIpAccessControlListMappings",
+        "summary": "Lists IP Access Control List mappings associated with a SIP domain."
+      },
+      {
+        "name": "fetch-sip-domains-auth-calls-ip-access-control-list-mappings",
+        "operationId": "fetchSipDomainsAuthCallsIpAccessControlListMappings",
+        "summary": "Retrieves a specific IP Access Control List mapping from a SIP domain."
+      },
+      {
+        "name": "delete-sip-domains-auth-calls-ip-access-control-list-mappings",
+        "operationId": "deleteSipDomainsAuthCallsIpAccessControlListMappings",
+        "summary": "Delete an IP Access Control List mapping from the requested domain"
+      },
+      {
+        "name": "create-sip-domains-auth-registrations-credential-list-mappings",
+        "operationId": "createSipDomainsAuthRegistrationsCredentialListMappings",
+        "summary": "Creates a credential list mapping for a SIP domain."
+      },
+      {
+        "name": "list-sip-domains-auth-registrations-credential-list-mappings",
+        "operationId": "listSipDomainsAuthRegistrationsCredentialListMappings",
+        "summary": "Lists credential list mappings associated with a SIP domain."
+      },
+      {
+        "name": "fetch-sip-domains-auth-registrations-credential-list-mappings",
+        "operationId": "fetchSipDomainsAuthRegistrationsCredentialListMappings",
+        "summary": "Retrieves a specific credential list mapping from a SIP domain."
+      },
+      {
+        "name": "delete-sip-domains-auth-registrations-credential-list-mappings",
+        "operationId": "deleteSipDomainsAuthRegistrationsCredentialListMappings",
+        "summary": "Delete a credential list mapping from the requested domain"
+      },
+      {
+        "name": "list-sip-credential-lists-credentials",
+        "operationId": "listSipCredentialListsCredentials",
+        "summary": "Lists the credentials in a specified SIP credential list."
+      },
+      {
+        "name": "create-sip-credential-lists-credentials",
+        "operationId": "createSipCredentialListsCredentials",
+        "summary": "Creates a SIP credential in the specified credential list."
+      },
+      {
+        "name": "fetch-sip-credential-lists-credentials",
+        "operationId": "fetchSipCredentialListsCredentials",
+        "summary": "Retrieves a SIP credential from a specified credential list."
+      },
+      {
+        "name": "update-sip-credential-lists-credentials",
+        "operationId": "updateSipCredentialListsCredentials",
+        "summary": "Updates the password for a credential in a specified credential list."
+      },
+      {
+        "name": "delete-sip-credential-lists-credentials",
+        "operationId": "deleteSipCredentialListsCredentials",
+        "summary": "Deletes a credential from a specified credential list."
+      },
+      {
+        "name": "list-sip-credential-lists",
+        "operationId": "listSipCredentialLists",
+        "summary": "Lists SIP credential lists for the specified account."
+      },
+      {
+        "name": "create-sip-credential-lists",
+        "operationId": "createSipCredentialLists",
+        "summary": "Creates a SIP credential list for the specified account."
+      },
+      {
+        "name": "fetch-sip-credential-lists",
+        "operationId": "fetchSipCredentialLists",
+        "summary": "Retrieves a SIP credential list for the specified account."
+      },
+      {
+        "name": "update-sip-credential-lists",
+        "operationId": "updateSipCredentialLists",
+        "summary": "Updates the friendly name of a SIP credential list for the specified account."
+      },
+      {
+        "name": "delete-sip-credential-lists",
+        "operationId": "deleteSipCredentialLists",
+        "summary": "Deletes a SIP credential list for the specified account."
+      },
+      {
+        "name": "create-sip-domains-credential-list-mappings",
+        "operationId": "createSipDomainsCredentialListMappings",
+        "summary": "Create a CredentialListMapping resource for an account."
+      },
+      {
+        "name": "list-sip-domains-credential-list-mappings",
+        "operationId": "listSipDomainsCredentialListMappings",
+        "summary": "Lists credential list mappings for a specified SIP domain and account."
+      },
+      {
+        "name": "fetch-sip-domains-credential-list-mappings",
+        "operationId": "fetchSipDomainsCredentialListMappings",
+        "summary": "Retrieves a credential list mapping for a SIP domain in an account."
+      },
+      {
+        "name": "delete-sip-domains-credential-list-mappings",
+        "operationId": "deleteSipDomainsCredentialListMappings",
+        "summary": "Delete a CredentialListMapping resource from an account."
+      },
+      {
+        "name": "list-sip-domains",
+        "operationId": "listSipDomains",
+        "summary": "Lists SIP domains belonging to an account."
+      },
+      {
+        "name": "create-sip-domains",
+        "operationId": "createSipDomains",
+        "summary": "Creates a SIP domain for an account."
+      },
+      {
+        "name": "fetch-sip-domains",
+        "operationId": "fetchSipDomains",
+        "summary": "Retrieves a SIP domain from an account."
+      },
+      {
+        "name": "update-sip-domains",
+        "operationId": "updateSipDomains",
+        "summary": "Updates the configuration of a SIP domain."
+      },
+      {
+        "name": "delete-sip-domains",
+        "operationId": "deleteSipDomains",
+        "summary": "Deletes a SIP domain from an account. Specify the account and domain identifiers for the resource to remove."
+      },
+      {
+        "name": "list-sip-ip-access-control-lists",
+        "operationId": "listSipIpAccessControlLists",
+        "summary": "Lists IP access control lists belonging to an account."
+      },
+      {
+        "name": "create-sip-ip-access-control-lists",
+        "operationId": "createSipIpAccessControlLists",
+        "summary": "Creates an IP access control list for an account."
+      },
+      {
+        "name": "fetch-sip-ip-access-control-lists",
+        "operationId": "fetchSipIpAccessControlLists",
+        "summary": "Retrieves a specific IP access control list for an account."
+      },
+      {
+        "name": "update-sip-ip-access-control-lists",
+        "operationId": "updateSipIpAccessControlLists",
+        "summary": "Updates the name of an IP access control list associated with an account."
+      },
+      {
+        "name": "delete-sip-ip-access-control-lists",
+        "operationId": "deleteSipIpAccessControlLists",
+        "summary": "Delete an IpAccessControlList from the requested account"
+      },
+      {
+        "name": "fetch-sip-domains-ip-access-control-list-mappings",
+        "operationId": "fetchSipDomainsIpAccessControlListMappings",
+        "summary": "Retrieves an IP access control list mapping for a SIP domain."
+      },
+      {
+        "name": "delete-sip-domains-ip-access-control-list-mappings",
+        "operationId": "deleteSipDomainsIpAccessControlListMappings",
+        "summary": "Deletes an IP access control list mapping from a SIP domain."
+      },
+      {
+        "name": "create-sip-domains-ip-access-control-list-mappings",
+        "operationId": "createSipDomainsIpAccessControlListMappings",
+        "summary": "Creates a mapping between an IP access control list and a SIP domain."
+      },
+      {
+        "name": "list-sip-domains-ip-access-control-list-mappings",
+        "operationId": "listSipDomainsIpAccessControlListMappings",
+        "summary": "Lists IP access control list mappings for a SIP domain."
+      },
+      {
+        "name": "list-sip-ip-access-control-lists-ip-addresses",
+        "operationId": "listSipIpAccessControlListsIpAddresses",
+        "summary": "Lists the IP addresses associated with an IP access control list."
+      },
+      {
+        "name": "create-sip-ip-access-control-lists-ip-addresses",
+        "operationId": "createSipIpAccessControlListsIpAddresses",
+        "summary": "Creates an IP address resource in an IP access control list."
+      },
+      {
+        "name": "fetch-sip-ip-access-control-lists-ip-addresses",
+        "operationId": "fetchSipIpAccessControlListsIpAddresses",
+        "summary": "Retrieves a specific IP address resource from an IP access control list."
+      },
+      {
+        "name": "update-sip-ip-access-control-lists-ip-addresses",
+        "operationId": "updateSipIpAccessControlListsIpAddresses",
+        "summary": "Updates an IPv4 address entry in a SIP IP access control list."
+      },
+      {
+        "name": "delete-sip-ip-access-control-lists-ip-addresses",
+        "operationId": "deleteSipIpAccessControlListsIpAddresses",
+        "summary": "Deletes an IP address entry from a SIP IP access control list. Identify the account, list, and address resource using their SIDs."
+      },
+      {
+        "name": "create-calls-siprec",
+        "operationId": "createCallsSiprec",
+        "summary": "Creates a SIPREC resource associated with a call."
+      },
+      {
+        "name": "update-calls-siprec",
+        "operationId": "updateCallsSiprec",
+        "summary": "Stops a SIPREC resource associated with a call."
+      },
+      {
+        "name": "create-calls-streams",
+        "operationId": "createCallsStreams",
+        "summary": "Creates a media Stream associated with a call."
+      },
+      {
+        "name": "update-calls-streams",
+        "operationId": "updateCallsStreams",
+        "summary": "Stops a Stream associated with a call."
+      },
+      {
+        "name": "create-tokens",
+        "operationId": "createTokens",
+        "summary": "Creates a token containing temporary credentials and ICE server details for an account."
+      },
+      {
+        "name": "fetch-transcriptions",
+        "operationId": "fetchTranscriptions",
+        "summary": "Retrieves a transcription resource belonging to an account."
+      },
+      {
+        "name": "delete-transcriptions",
+        "operationId": "deleteTranscriptions",
+        "summary": "Delete a transcription from the account used to make the request"
+      },
+      {
+        "name": "list-transcriptions",
+        "operationId": "listTranscriptions",
+        "summary": "Lists transcription resources belonging to an account."
+      },
+      {
+        "name": "list-usage-records",
+        "operationId": "listUsageRecords",
+        "summary": "Lists usage records for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-all-time",
+        "operationId": "listUsageRecordsAllTime",
+        "summary": "Lists all-time usage records for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-daily",
+        "operationId": "listUsageRecordsDaily",
+        "summary": "Lists daily usage records for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-last-month",
+        "operationId": "listUsageRecordsLastMonth",
+        "summary": "Lists usage records for the previous month for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-monthly",
+        "operationId": "listUsageRecordsMonthly",
+        "summary": "Lists monthly usage records for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-this-month",
+        "operationId": "listUsageRecordsThisMonth",
+        "summary": "Lists usage records for the current month for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-today",
+        "operationId": "listUsageRecordsToday",
+        "summary": "Lists usage records for the current day for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-yearly",
+        "operationId": "listUsageRecordsYearly",
+        "summary": "Lists yearly usage records for the account identified by `AccountSid`."
+      },
+      {
+        "name": "list-usage-records-yesterday",
+        "operationId": "listUsageRecordsYesterday",
+        "summary": "Lists usage records for the previous day for the account identified by `AccountSid`."
+      },
+      {
+        "name": "fetch-usage-triggers",
+        "operationId": "fetchUsageTriggers",
+        "summary": "Retrieves a specific usage trigger for the account identified by `AccountSid`."
+      },
+      {
+        "name": "update-usage-triggers",
+        "operationId": "updateUsageTriggers",
+        "summary": "Updates an existing usage trigger for an account."
+      },
+      {
+        "name": "delete-usage-triggers",
+        "operationId": "deleteUsageTriggers",
+        "summary": "Deletes a specific usage trigger from an account."
+      },
+      {
+        "name": "create-usage-triggers",
+        "operationId": "createUsageTriggers",
+        "summary": "Creates a usage trigger for an account to monitor a usage category and value."
+      },
+      {
+        "name": "list-usage-triggers",
+        "operationId": "listUsageTriggers",
+        "summary": "Lists usage triggers belonging to an account."
+      },
+      {
+        "name": "create-calls-user-defined-messages",
+        "operationId": "createCallsUserDefinedMessages",
+        "summary": "Create a new User Defined Message for the given Call SID."
+      },
+      {
+        "name": "create-call-user-defined-message-subscription",
+        "operationId": "createCallUserDefinedMessageSubscription",
+        "summary": "Subscribe to User Defined Messages for a given Call SID."
+      },
+      {
+        "name": "delete-calls-user-defined-message-subscriptions",
+        "operationId": "deleteCallsUserDefinedMessageSubscriptions",
+        "summary": "Delete a specific User Defined Message Subscription."
+      }
+    ],
+    "excludedOperations": []
   }
 }

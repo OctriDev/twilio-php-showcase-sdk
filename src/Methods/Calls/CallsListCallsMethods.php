@@ -150,4 +150,230 @@ trait CallsListCallsMethods
             static fn() => SdkClient::typedData($sdkResponse, ListCallsResponse::class),
         );
     }
+
+    /**
+     * Lists calls made to and from a specified account. Filter the results by
+     * caller, recipient, parent call, status, or start and end times. Use the page
+     * parameters to navigate through the results.
+     *
+     * Retrieves a collection of calls made to and from your account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Call resource(s) to read.
+     * @param string|null $to
+     *   Only show calls made to this phone number, SIP address, Client identifier or
+     *   SIM SID.
+     * @param string|null $from
+     *   Only include calls from this phone number, SIP address, Client identifier or
+     *   SIM SID.
+     * @param string|null $parentCallSid
+     *   Only include calls spawned by calls with this SID.
+     * @param CallEnumStatus|string|null $status
+     *   The status of the calls to include. Can be: `queued`, `ringing`,
+     *   `in-progress`, `canceled`, `completed`, `failed`, `busy`, or `no-answer`.
+     * @param \DateTimeInterface|string|null $startTime
+     *   Only include calls that started on this date. Specify a date as `YYYY-MM-DD`
+     *   in UTC, for example: `2009-07-06`, to read only calls that started on this
+     *   date.
+     * @param \DateTimeInterface|string|null $startTime_2
+     *   Only include calls that started before this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   started before this date.
+     * @param \DateTimeInterface|string|null $startTime_3
+     *   Only include calls that started on or after this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   started on or after this date.
+     * @param \DateTimeInterface|string|null $endTime
+     *   Only include calls that ended on this date. Specify a date as `YYYY-MM-DD`
+     *   in UTC, for example: `2009-07-06`, to read only calls that ended on this
+     *   date.
+     * @param \DateTimeInterface|string|null $endTime_2
+     *   Only include calls that ended before this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   ended before this date.
+     * @param \DateTimeInterface|string|null $endTime_3
+     *   Only include calls that ended on or after this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   ended on or after this date.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountCall>
+     */
+    public static function listCallsPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $to = null,
+        string|null $from = null,
+        string|null $parentCallSid = null,
+        CallEnumStatus|string|null $status = null,
+        \DateTimeInterface|string|null $startTime = null,
+        \DateTimeInterface|string|null $startTime_2 = null,
+        \DateTimeInterface|string|null $startTime_3 = null,
+        \DateTimeInterface|string|null $endTime = null,
+        \DateTimeInterface|string|null $endTime_2 = null,
+        \DateTimeInterface|string|null $endTime_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Calls.json';
+        $_page = self::listCalls(
+            $clientConfig,
+            $accountSid,
+            $to,
+            $from,
+            $parentCallSid,
+            $status,
+            $startTime,
+            $startTime_2,
+            $startTime_3,
+            $endTime,
+            $endTime_2,
+            $endTime_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->calls ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listCalls");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListCallsResponse::class,
+                operationId: 'listCalls',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListCallsResponse::class);
+        }
+    }
+
+    /**
+     * Lists calls made to and from a specified account. Filter the results by
+     * caller, recipient, parent call, status, or start and end times. Use the page
+     * parameters to navigate through the results.
+     *
+     * Retrieves a collection of calls made to and from your account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Call resource(s) to read.
+     * @param string|null $to
+     *   Only show calls made to this phone number, SIP address, Client identifier or
+     *   SIM SID.
+     * @param string|null $from
+     *   Only include calls from this phone number, SIP address, Client identifier or
+     *   SIM SID.
+     * @param string|null $parentCallSid
+     *   Only include calls spawned by calls with this SID.
+     * @param CallEnumStatus|string|null $status
+     *   The status of the calls to include. Can be: `queued`, `ringing`,
+     *   `in-progress`, `canceled`, `completed`, `failed`, `busy`, or `no-answer`.
+     * @param \DateTimeInterface|string|null $startTime
+     *   Only include calls that started on this date. Specify a date as `YYYY-MM-DD`
+     *   in UTC, for example: `2009-07-06`, to read only calls that started on this
+     *   date.
+     * @param \DateTimeInterface|string|null $startTime_2
+     *   Only include calls that started before this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   started before this date.
+     * @param \DateTimeInterface|string|null $startTime_3
+     *   Only include calls that started on or after this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   started on or after this date.
+     * @param \DateTimeInterface|string|null $endTime
+     *   Only include calls that ended on this date. Specify a date as `YYYY-MM-DD`
+     *   in UTC, for example: `2009-07-06`, to read only calls that ended on this
+     *   date.
+     * @param \DateTimeInterface|string|null $endTime_2
+     *   Only include calls that ended before this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   ended before this date.
+     * @param \DateTimeInterface|string|null $endTime_3
+     *   Only include calls that ended on or after this date. Specify a date as
+     *   `YYYY-MM-DD` in UTC, for example: `2009-07-06`, to read only calls that
+     *   ended on or after this date.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,array{data:ListCallsResponse,items:list<ApiV2010AccountCall>,hasMore:bool}>
+     */
+
+    public static function listCallsPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $to = null,
+        string|null $from = null,
+        string|null $parentCallSid = null,
+        CallEnumStatus|string|null $status = null,
+        \DateTimeInterface|string|null $startTime = null,
+        \DateTimeInterface|string|null $startTime_2 = null,
+        \DateTimeInterface|string|null $startTime_3 = null,
+        \DateTimeInterface|string|null $endTime = null,
+        \DateTimeInterface|string|null $endTime_2 = null,
+        \DateTimeInterface|string|null $endTime_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Calls.json';
+        $_page = self::listCalls(
+            $clientConfig,
+            $accountSid,
+            $to,
+            $from,
+            $parentCallSid,
+            $status,
+            $startTime,
+            $startTime_2,
+            $startTime_3,
+            $endTime,
+            $endTime_2,
+            $endTime_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->calls ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listCalls");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListCallsResponse::class,
+                operationId: 'listCalls',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListCallsResponse::class);
+        }
+    }
 }

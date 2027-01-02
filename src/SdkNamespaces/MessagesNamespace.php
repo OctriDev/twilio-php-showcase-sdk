@@ -315,6 +315,75 @@ class MessagesNamespace
         );
     }
     /**
+     * Lists message resources associated with an account. Filter the results by
+     * recipient, sender, or sent date, and use the page parameters to navigate the
+     * list.
+     *
+     * Retrieve a list of Message resources associated with a Twilio Account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account)
+     *   associated with the Message resources.
+     * @param string|null $to
+     *   Filter by recipient. For example: Set this parameter to `+15558881111` to
+     *   retrieve a list of Message resources sent to `+15558881111`.
+     * @param string|null $from
+     *   Filter by sender. For example: Set this parameter to `+15552229999` to
+     *   retrieve a list of Message resources sent by `+15552229999`.
+     * @param \DateTimeInterface|string|null $dateSent
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param \DateTimeInterface|string|null $dateSent_2
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param \DateTimeInterface|string|null $dateSent_3
+     *   Filter by Message `sent_date`. Accepts GMT dates in the following formats:
+     *   `YYYY-MM-DD` (to find Messages with a specific `sent_date`), `<=YYYY-MM-DD`
+     *   (to find Messages with `sent_date`s on and before a specific date), and
+     *   `>=YYYY-MM-DD` (to find Messages with `sent_dates` on and after a specific
+     *   date).
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountMessage>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string|null $to = null,
+        string|null $from = null,
+        \DateTimeInterface|string|null $dateSent = null,
+        \DateTimeInterface|string|null $dateSent_2 = null,
+        \DateTimeInterface|string|null $dateSent_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from Messages::listMessagesPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $to,
+            $from,
+            $dateSent,
+            $dateSent_2,
+            $dateSent_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Deletes a Message resource from an account. Supply the account SID and Message
      * SID for the resource you want to remove. The operation does not return a
      * response body.

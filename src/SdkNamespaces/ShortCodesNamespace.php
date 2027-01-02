@@ -140,4 +140,50 @@ class ShortCodesNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists short codes belonging to an account. Filter the results by
+     * `FriendlyName` or match numbers with `ShortCode`, which supports partial
+     * numbers and `*` as a wildcard; use the pagination parameters to retrieve
+     * additional pages.
+     *
+     * Retrieve a list of short-codes belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the ShortCode resource(s) to read.
+     * @param string|null $friendlyName
+     *   The string that identifies the ShortCode resources to read.
+     * @param string|null $shortCode
+     *   Only show the ShortCode resources that match this pattern. You can specify
+     *   partial numbers and use '*' as a wildcard for any digit.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountShortCode>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string|null $friendlyName = null,
+        string|null $shortCode = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from ShortCodes::listShortCodesPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $friendlyName,
+            $shortCode,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

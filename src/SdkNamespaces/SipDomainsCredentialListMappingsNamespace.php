@@ -84,6 +84,47 @@ class SipDomainsCredentialListMappingsNamespace
         );
     }
     /**
+     * Lists credential list mappings for a specified SIP domain and account. Use
+     * `PageSize` to control the number of resources on a page and `PageToken` to
+     * request a page identified by a token from the API. The response includes page
+     * metadata and a `credential_list_mappings` array.
+     *
+     * Read multiple CredentialListMapping resources from an account.
+     *
+     * @param string $accountSid
+     *   The unique id of the [Account](https://www.twilio.com/docs/iam/api/account)
+     *   responsible for this resource.
+     * @param string $domainSid
+     *   A 34 character string that uniquely identifies the SIP Domain that includes
+     *   the resource to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSipSipDomainSipCredentialListMapping>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $domainSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from SipDomainsCredentialListMappings::listSipDomainsCredentialListMappingsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $domainSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Retrieves a credential list mapping for a SIP domain in an account. Use the
      * account, domain, and mapping identifiers to select the resource; each
      * identifier has a required 34-character format.

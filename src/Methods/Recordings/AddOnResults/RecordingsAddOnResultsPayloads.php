@@ -10,4 +10,6 @@ namespace OctridevTwilio;
 class RecordingsAddOnResultsPayloads
 {
     use RecordingsAddOnResultsPayloadsMethods;
+    use RecordingsAddOnResultsPayloadsJsonMethods;
+    use RecordingsAddOnResultsPayloadsDataJsonMethods;
 }

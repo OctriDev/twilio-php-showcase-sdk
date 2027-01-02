@@ -9,5 +9,6 @@ namespace OctridevTwilio;
 
 class SipDomainsAuthCallsCredentialListMappings
 {
+    use SipDomainsAuthCallsCredentialListMappingsJsonMethods;
     use SipDomainsAuthCallsCredentialListMappingsMethods;
 }

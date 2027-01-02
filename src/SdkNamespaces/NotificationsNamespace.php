@@ -99,4 +99,67 @@ class NotificationsNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists notifications belonging to an account. Filter results by log level or
+     * message date, and use the paging parameters to navigate the results. The
+     * response contains notification records and page metadata.
+     *
+     * Retrieve a list of notifications belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Notification resources to read.
+     * @param int|null $log
+     *   Only read notifications of the specified log level. Can be: `0` to read only
+     *   ERROR notifications or `1` to read only WARNING notifications. By default,
+     *   all notifications are read.
+     * @param string|null $messageDate
+     *   Only show notifications for the specified date, formatted as `YYYY-MM-DD`.
+     *   You can also specify an inequality, such as `<=YYYY-MM-DD` for messages
+     *   logged at or before midnight on a date, or `>=YYYY-MM-DD` for messages
+     *   logged at or after midnight on a date.
+     * @param string|null $messageDate_2
+     *   Only show notifications for the specified date, formatted as `YYYY-MM-DD`.
+     *   You can also specify an inequality, such as `<=YYYY-MM-DD` for messages
+     *   logged at or before midnight on a date, or `>=YYYY-MM-DD` for messages
+     *   logged at or after midnight on a date.
+     * @param string|null $messageDate_3
+     *   Only show notifications for the specified date, formatted as `YYYY-MM-DD`.
+     *   You can also specify an inequality, such as `<=YYYY-MM-DD` for messages
+     *   logged at or before midnight on a date, or `>=YYYY-MM-DD` for messages
+     *   logged at or after midnight on a date.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountNotification>
+     */
+    public function listPaginated(
+        string $accountSid,
+        int|null $log = null,
+        string|null $messageDate = null,
+        string|null $messageDate_2 = null,
+        string|null $messageDate_3 = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from Notifications::listNotificationsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $log,
+            $messageDate,
+            $messageDate_2,
+            $messageDate_3,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

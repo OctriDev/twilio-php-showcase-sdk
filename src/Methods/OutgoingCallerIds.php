@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class OutgoingCallerIds
 {
     use OutgoingCallerIdsMethods;
+    use OutgoingCallerIdsAccountsMethods;
 }

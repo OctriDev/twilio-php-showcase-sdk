@@ -64,6 +64,37 @@ class SigningKeysNamespace
         );
     }
     /**
+     * Lists signing keys for an account. Use the paging parameters to control which
+     * results are returned and to continue through the paginated list. The response
+     * includes signing key records and page metadata.
+     *
+     * @param string $accountSid
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSigningKey>
+     */
+    public function listPaginated(
+        string $accountSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from SigningKeys::listSigningKeysPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Retrieves a specific signing key from an account. Use `AccountSid` and `Sid`
      * to identify the account and signing key; both identifiers must match their
      * documented SID formats.

@@ -207,6 +207,28 @@ final class SdkMethodTest extends TestCase
         if (preg_match('/@param list<SdkUploadFile>(\|\S+)? \$' . $name . '\b/', $doc) === 1) {
             $value = array_map($upload, $value);
         }
+        // A list of models takes each item as one, whose own names are then sent.
+        // An example that breaks its schema, or one of several kinds, goes out as it
+        // is: with its objects, since an empty array would be a list.
+        $structured = self::argument($case['structuredArguments'], $name);
+        // An array with nothing in it is a list or an object to PHP, as the schema
+        // says. Where it allows both, an optional argument is left out.
+        if ($own === [] && is_object($structured) && $parameter->isDefaultValueAvailable()) {
+            return null;
+        }
+        if (is_array($own) && $own !== [] && $value === $own && $structured !== null) {
+            $value = (array) $structured;
+        }
+        if (preg_match('/@param list<(\w+)>(\|\S+)? \$' . $name . '\b/', $doc, $item) === 1) {
+            $factory = [(new \ReflectionClass(ClientConfig::class))->getNamespaceName() . '\\' . $item[1], 'fromObject'];
+            try {
+                if (is_callable($factory) && is_array($structured)) {
+                    $value = array_map($factory, $structured);
+                }
+            } catch (SdkValidationError|\TypeError|\UnexpectedValueException|\ValueError) {
+                // The value stays as the example has it.
+            }
+        }
         // A carrier field takes the value its positional parameter would, by the type its shape names.
         if (preg_match('/@param array\{(.*)\} \$' . $name . '\b/', $doc, $shape) !== 1) {
             return $value;
@@ -562,6 +584,7 @@ final class SdkMethodTest extends TestCase
         if ($baseUrl === false || $baseUrl === '') {
             self::markTestSkipped('Run ./scripts/test to start the generated mock server.');
         }
+        $baseUrl .= '/__example';
         $config = new ClientConfig();
         $config->baseUrl = $baseUrl;
         $config->auth = new ClientAuthConfig();
@@ -608,6 +631,12 @@ final class SdkMethodTest extends TestCase
                         $orderedName = $case['argumentOrder'][$position++];
                         $value = self::argument($case['arguments'], $orderedName);
                         $structuredValue = self::argument($case['structuredArguments'], $orderedName);
+                    }
+                    // An array with nothing in it says no longer that it was an object.
+                    if ($value === [] && (string) $type === 'mixed') {
+                        $value = $structuredValue;
+                    } elseif ($type instanceof \ReflectionUnionType && is_array($value) && $structuredValue !== null) {
+                        $value = (array) $structuredValue;
                     }
                     // A named null is an omitted optional argument, not a value.
                     $arguments[] = $value === null && $parameter->isDefaultValueAvailable()

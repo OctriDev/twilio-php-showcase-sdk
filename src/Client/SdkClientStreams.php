@@ -121,7 +121,7 @@ trait SdkClientStreams
         $baseUrl = self::baseUrl($cfg, $operationId);
         // A link the API returned (a next page) may name any host.
         $foreign = self::isLink($path) && self::origin($path) !== self::origin($baseUrl);
-        [$authHeaders, $authQuery] = $foreign ? [[], []] : self::resolveAuth($cfg, $operationId);
+        [$authHeaders, $authQuery] = $foreign ? [[], []] : self::resolveAuth($cfg, $operationId, [...$extraHeaders, ...($requestOptions->headers ?? [])]);
         $mergedQuery = empty($authQuery) ? $query : array_merge($query, $authQuery);
         $url = self::buildUrl($baseUrl, $foreign ? self::withoutCredentialQuery($path) : $path, $mergedQuery);
         $body = self::withNullFields($body, $clearable, $requestOptions);
@@ -156,6 +156,7 @@ trait SdkClientStreams
                     $responseHeaders,
                     self::findRequestId($responseHeaders),
                     $errors,
+                    $foreign ? null : self::credentialAdvice($statusCode, $headers, $url),
                 );
             }
             // A server that ignored the stream flag answers with plain JSON, which

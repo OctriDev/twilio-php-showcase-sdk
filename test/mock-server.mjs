@@ -421,6 +421,150 @@ function delimitersOf(text) {
   return text.replace(/%[0-7][0-9a-f]/gi, (escape) => (/^%(2c|3b|3d)$/i.test(escape) ? escape : decodeURIComponent(escape))).toUpperCase();
 }
 
+// The method tests send the example of every parameter and of the body. At an
+// address below /__example the request has to carry exactly that, so that a
+// name or a value lost on the way turns the test red.
+const INSTANT = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}|$)/;
+const plainObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
+const NUMBER = /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i;
+
+// Equal as a server reads them: a date in any notation of its instant, to the
+// millisecond that every language keeps, and in text (a query, a form) a number
+// or a flag by what is written.
+function sameScalar(sent, expected, asText) {
+  if (sent === expected) return true;
+  // No double tells integers from 2^53 on apart, and the languages round them
+  // each in their own way.
+  const isHuge = (value) => (asText ? NUMBER.test(value) : typeof value === "number") && Math.abs(Number(value)) >= Number.MAX_SAFE_INTEGER;
+  if (isHuge(sent) && isHuge(expected)) return true;
+  if (typeof sent === "string" && typeof expected === "string" && INSTANT.test(sent) && INSTANT.test(expected))
+    return Math.abs(Date.parse(sent) - Date.parse(expected)) <= 1;
+  if (!asText) return false;
+  const [text, wanted] = [String(sent), String(expected)];
+  return text === wanted || (NUMBER.test(text) && NUMBER.test(wanted) && Number(text) === Number(wanted));
+}
+
+// Where a value differs from its example, as "name: what is wrong".
+function differences(sent, expected, name, asText = false) {
+  // Go and Rust leave out an object or a list with nothing in it.
+  if (sent === undefined && typeof expected === "object" && expected !== null && Object.keys(expected).length === 0) return [];
+  if (expected === null || expected === undefined)
+    return sent === null || sent === undefined || (asText && ["", "null"].includes(sent)) ? [] : [name + ": sent, and the example has none"];
+  if (sent === undefined) return [name + ": not sent"];
+  if (Array.isArray(expected)) {
+    const items = Array.isArray(sent) ? sent : asText ? [sent] : null;
+    if (!items || items.length !== expected.length) return [name + ": " + JSON.stringify(sent) + " instead of " + JSON.stringify(expected)];
+    return expected.flatMap((item, index) => differences(items[index], item, name + "[" + index + "]", asText));
+  }
+  if (plainObject(expected)) {
+    // A form holds an object as its JSON text.
+    if (asText && typeof sent === "string") return differences(parsedJson(sent) ?? null, expected, name, true);
+    if (!plainObject(sent)) return [name + ": " + JSON.stringify(sent) + " instead of an object"];
+    // To Swift an é of one character and one of two are the same key, so it has one of them.
+    const isSpelledOtherwise = (key) => !Object.hasOwn(sent, key) && Object.keys(sent).some((other) => other.normalize() === key.normalize());
+    return [
+      ...Object.entries(expected).filter(([key]) => !isSpelledOtherwise(key)).flatMap(([key, value]) => differences(sent[key], value, name + "." + key, asText)),
+      ...Object.keys(sent)
+        .filter((key) => !Object.hasOwn(expected, key) && sent[key] !== null)
+        .map((key) => name + "." + key + ": not in the example"),
+    ];
+  }
+  return sameScalar(sent, expected, asText) ? [] : [name + ": " + JSON.stringify(sent) + " instead of " + JSON.stringify(expected)];
+}
+
+const parsedJson = (text) => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+};
+
+// A part or a raw body is text: compared as the JSON it holds where the example
+// has a structure, and as bytes where the example is their base64.
+function textDifferences(sent, expected, name) {
+  if (Array.isArray(expected)) {
+    const items = Array.isArray(sent) ? sent : sent === undefined ? [] : [sent];
+    if (items.length === 1 && expected.length !== 1) return textDifferences(items[0], { ...expected }, name);
+    if (items.length !== expected.length) return [name + ": " + items.length + " parts instead of " + expected.length];
+    return expected.flatMap((item, index) => textDifferences(items[index], item, name + "[" + index + "]"));
+  }
+  if (plainObject(expected) && typeof sent === "string") return differences(parsedJson(sent), expected, name);
+  if (typeof expected === "string" && typeof sent === "string" && Buffer.from(expected, "base64").toString("latin1") === sent) return [];
+  return differences(typeof sent === "string" ? Buffer.from(sent, "latin1").toString("utf8") : sent, expected, name, true);
+}
+
+// Whether two styled objects ("a,1,b,2", or "a=1,b=2" exploded) have the same members.
+function sameMembers(sent, expected, explode) {
+  const members = (text) => String(text).match(explode ? /[^,]+/g : /[^,]+,[^,]*/g)?.sort().join();
+  return members(sent) === members(expected);
+}
+
+function queryDifferences(route, searchParams) {
+  return route.queryParameters.flatMap((parameter) => {
+    const { wireName, example } = parameter;
+    if (example === undefined || example === null) return [];
+    // The method decides whether a stream is asked for, whatever the example says.
+    if (wireName === "stream" && route.responseModes.some((mode) => mode.decoderKind === "sse")) return [];
+    if (parameter.jsonContent) return differences(parsedJson(searchParams.get(wireName) ?? ""), example, "query " + wireName);
+    // The next page is asked for with the cursor of the last reply, a text or a
+    // number, or by counting on.
+    const sent = searchParams.get(wireName);
+    const replies = JSON.stringify(route.responseModes);
+    if (sent !== null && [JSON.stringify(sent), ":" + sent + ",", ":" + sent + "}"].some((text) => replies.includes(text))) return [];
+    if (wireName === route.pageCounter && Number(sent) > Number(example)) return [];
+    const expected = new Map();
+    for (const [name, value] of styledQuery(wireName, example, parameter.style || "form", parameter.explode ?? true))
+      expected.set(name, [...(expected.get(name) ?? []), value]);
+    return [...expected].flatMap(([name, values]) => differences(searchParams.has(name) ? searchParams.getAll(name) : undefined, values, "query " + name, true));
+  });
+}
+
+function differencesFromExample(route, { pathGroups, searchParams, headers, cookies, requestMode, body }) {
+  const styled = (parameter) => styledPath(parameter.wireName, parameter.example, parameter.style || "simple", Boolean(parameter.explode));
+  const known = ({ example }) => example !== undefined && example !== null;
+  const located = (parameters, kind, read) =>
+    parameters.filter(known).flatMap((parameter) => {
+      const sent = read(parameter);
+      if (parameter.jsonContent) return differences(parsedJson(sent ?? ""), parameter.example, kind + " " + parameter.wireName);
+      // The members of an object have no order.
+      if (kind === "header" && plainObject(parameter.example)) return sameMembers(sent, styled(parameter), parameter.explode) ? [] : differences(sent, styled(parameter), "header " + parameter.wireName, true);
+      return differences(sent, styled(parameter), kind + " " + parameter.wireName, true);
+    });
+  const found = [
+    ...located(route.pathParameters, "path", ({ wireName }) => decodeURIComponent(pathGroups["sdkPath" + route.pathParams.indexOf(wireName)] ?? "")),
+    ...queryDifferences(route, searchParams),
+    // A client that signs in writes this header itself.
+    ...located(route.headerParameters.filter(({ wireName }) => wireName.toLowerCase() !== "authorization"), "header", ({ wireName }) => headers[wireName.toLowerCase()]),
+    ...located(route.cookieParameters, "cookie", (parameter) => cookieValue(cookies, parameter)),
+  ];
+  if (!requestMode || requestMode.example === undefined) return found;
+  let { example } = requestMode;
+  // A single record is sent as the only one of a list.
+  if (requestMode.encoderKind === "ndjson" && Array.isArray(body) && example !== null && !Array.isArray(example)) example = [example];
+  const isEmpty = (value) => value === null || (plainObject(value) && Object.values(value).every((item) => item === undefined));
+  // An example can have a key that no method has an argument for: one that only
+  // a variant of a oneOf names (Intercom's data_type).
+  if (requestMode.bodyShape === "fields" && plainObject(example)) {
+    const fields = new Set(requestMode.fields.map(({ wireName }) => wireName));
+    example = Object.fromEntries(Object.entries(example).filter(([name]) => fields.has(name)));
+  }
+  // The method decides whether a stream is asked for, whatever the example says.
+  const flag = route.streamSelector?.wireName;
+  if (flag && plainObject(example)) example = { ...example, [flag]: body?.[flag] };
+  if (isEmpty(example) && isEmpty(body)) return found;
+  if (body === null) return [...found, ...(example === null ? [] : ["body: not sent"])];
+  if (Buffer.isBuffer(body)) return [...found, ...textDifferences(body.toString("latin1"), example, "body")];
+  if (body[FILE_PARTS]) {
+    const names = new Set([...Object.keys(example ?? {}), ...Object.keys(body)]);
+    names.delete(flag);
+    return [...found, ...[...names].flatMap((name) => (example[name] === undefined ? ["body." + name + ": not in the example"] : textDifferences(body[name], example[name], "body." + name)))];
+  }
+  const undeclared = new Set((requestMode.undeclared ?? []).map((name) => name + ": not sent"));
+  return [...found, ...differences(body, example, "body", requestMode.encoderKind === "form").filter((line) => !undeclared.has(line))];
+}
+
 function sendValidationError(res, details) {
   sendMode(
     res,
@@ -440,6 +584,8 @@ const SERVER_OPTIONS = { maxHeaderSize: 1024 * 1024 };
 const server = createServer(SERVER_OPTIONS, async (req, res) => {
   const method = String(req.method || "GET").toUpperCase();
   const url = new URL(req.url || "/", "http://localhost");
+  const comparesExample = url.pathname.startsWith("/__example/");
+  if (comparesExample) url.pathname = url.pathname.slice("/__example".length);
   // A base URL ending in /__mockStatus/<code> forces that status on every call.
   const statusPrefix = /^\/__mockStatus\/(\d{3})(\/.*)?$/.exec(url.pathname);
   if (statusPrefix) {
@@ -628,6 +774,18 @@ const server = createServer(SERVER_OPTIONS, async (req, res) => {
     .map((field) => ({ field, type: "readOnly", message: "readOnly field sent in a request body" }));
   if (missingBody.length || unfiled.length || readOnlySent.length) {
     sendValidationError(res, [...missingBody, ...unfiled, ...readOnlySent]);
+    return;
+  }
+
+  const differing = comparesExample && !redirectedFrom
+    ? differencesFromExample(route, { pathGroups, searchParams: url.searchParams, headers: req.headers, cookies, requestMode, body })
+    : [];
+  if (differing.length) {
+    // Not every language shows the body of an error.
+    console.error(route.operationId + " differs from its example: " + differing.join("; "));
+    // No SDK repeats a 417, and no API declares it.
+    const example = { error: "The request differs from its example: " + differing.join("; "), details: differing, statusCode: 417 };
+    sendMode(res, { decoderKind: "json", mediaType: "application/json", example }, 417);
     return;
   }
 

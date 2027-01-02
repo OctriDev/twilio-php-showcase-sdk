@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class IncomingPhoneNumbersAssignedAddOns
 {
     use IncomingPhoneNumbersAssignedAddOnsMethods;
+    use IncomingPhoneNumbersAssignedAddOnsJsonMethods;
 }

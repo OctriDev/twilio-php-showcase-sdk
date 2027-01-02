@@ -85,6 +85,46 @@ class SipDomainsAuthCallsCredentialListMappingsNamespace
         );
     }
     /**
+     * Lists credential list mappings for calls on a specific SIP domain. Use the
+     * account and domain SIDs to select the domain, and use the pagination
+     * parameters to retrieve mappings across pages.
+     *
+     * Retrieve a list of credential list mappings belonging to the domain used in
+     * the request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the CredentialListMapping resources to read.
+     * @param string $domainSid
+     *   The SID of the SIP domain that contains the resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $domainSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from SipDomainsAuthCallsCredentialListMappings::listSipDomainsAuthCallsCredentialListMappingsPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $domainSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Retrieves a specific credential list mapping for calls on a SIP domain. Use
      * the account, domain, and mapping SIDs to identify the resource; each SID must
      * match its documented format.

@@ -102,4 +102,179 @@ trait UsageRecordsYearlyJsonMethods
             static fn() => SdkClient::typedData($sdkResponse, ListUsageRecordsYearlyResponse::class),
         );
     }
+
+    /**
+     * Lists yearly usage records for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and
+     * `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountUsageUsageRecordUsageRecordYearly>
+     */
+    public static function listUsageRecordsYearlyPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Usage/Records/Yearly.json';
+        $_page = self::listUsageRecordsYearly(
+            $clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->usageRecords ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listUsageRecordsYearly");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListUsageRecordsYearlyResponse::class,
+                operationId: 'listUsageRecordsYearly',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListUsageRecordsYearlyResponse::class);
+        }
+    }
+
+    /**
+     * Lists yearly usage records for the account identified by `AccountSid`. Use
+     * `Category`, `StartDate`, and `EndDate` to filter the records, and
+     * `IncludeSubaccounts` to control whether usage from subaccounts is included.
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the UsageRecord resources to read.
+     * @param string|null $category
+     *   The [usage
+     *   category](https://www.twilio.com/docs/usage/api/usage-record#usage-categories)
+     *   of the UsageRecord resources to read. Only UsageRecord resources in the
+     *   specified category are retrieved.
+     * @param string|null $startDate
+     *   Only include usage that has occurred on or after this date. Specify the date
+     *   in GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `-30days`, which will set the start date to be 30
+     *   days before the current date.
+     * @param string|null $endDate
+     *   Only include usage that occurred on or before this date. Specify the date in
+     *   GMT and format as `YYYY-MM-DD`. You can also specify offsets from the
+     *   current date, such as: `+30days`, which will set the end date to 30 days
+     *   from the current date.
+     * @param bool|null $includeSubaccounts
+     *   Whether to include usage from the master account and all its subaccounts.
+     *   Can be: `true` (the default) to include usage from the master account and
+     *   all subaccounts or `false` to retrieve usage from only the specified
+     *   account.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<
+     *     int,
+     *     array{
+     *         data:ListUsageRecordsYearlyResponse,
+     *         items:list<ApiV2010AccountUsageUsageRecordUsageRecordYearly>,
+     *         hasMore:bool,
+     *     }
+     * >
+     */
+
+    public static function listUsageRecordsYearlyPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $category = null,
+        string|null $startDate = null,
+        string|null $endDate = null,
+        bool|null $includeSubaccounts = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Usage/Records/Yearly.json';
+        $_page = self::listUsageRecordsYearly(
+            $clientConfig,
+            $accountSid,
+            $category,
+            $startDate,
+            $endDate,
+            $includeSubaccounts,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->usageRecords ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listUsageRecordsYearly");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListUsageRecordsYearlyResponse::class,
+                operationId: 'listUsageRecordsYearly',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListUsageRecordsYearlyResponse::class);
+        }
+    }
 }

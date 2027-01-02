@@ -124,4 +124,42 @@ class QueuesMembersNamespace
             $requestOptions,
         );
     }
+    /**
+     * Lists members of a specific queue. Use the page parameters to navigate the
+     * results and review each member's call, position, and wait time.
+     *
+     * Retrieve the members of the queue
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Member resource(s) to read.
+     * @param string $queueSid
+     *   The SID of the Queue in which to find the members
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountQueueMember>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $queueSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from QueuesMembers::listQueuesMembersPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $queueSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
 }

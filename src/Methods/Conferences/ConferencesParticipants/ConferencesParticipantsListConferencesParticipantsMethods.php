@@ -92,4 +92,167 @@ trait ConferencesParticipantsListConferencesParticipantsMethods
             static fn() => SdkClient::typedData($sdkResponse, ListConferencesParticipantsResponse::class),
         );
     }
+
+    /**
+     * Lists participants in a specific conference. Use `Muted`, `Hold`, and
+     * `Coaching` to filter participants by their current settings. Use `PageSize`,
+     * `Page`, and `PageToken` to paginate the results.
+     *
+     * Retrieve a list of participants belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Participant resources to read.
+     * @param string $conferenceSid
+     *   The SID of the conference with the participants to read.
+     * @param bool|null $muted
+     *   Whether to return only participants that are muted. Can be: `true` or
+     *   `false`.
+     * @param bool|null $hold
+     *   Whether to return only participants that are on hold. Can be: `true` or
+     *   `false`.
+     * @param bool|null $coaching
+     *   Whether to return only participants who are coaching another call. Can be:
+     *   `true` or `false`.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountConferenceParticipant>
+     */
+    public static function listConferencesParticipantsPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $conferenceSid,
+        bool|null $muted = null,
+        bool|null $hold = null,
+        bool|null $coaching = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Conferences/' . SdkClient::encodePathSegment($conferenceSid, 'ConferenceSid') . '/Participants.json';
+        $_page = self::listConferencesParticipants(
+            $clientConfig,
+            $accountSid,
+            $conferenceSid,
+            $muted,
+            $hold,
+            $coaching,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->participants ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listConferencesParticipants");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListConferencesParticipantsResponse::class,
+                operationId: 'listConferencesParticipants',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListConferencesParticipantsResponse::class);
+        }
+    }
+
+    /**
+     * Lists participants in a specific conference. Use `Muted`, `Hold`, and
+     * `Coaching` to filter participants by their current settings. Use `PageSize`,
+     * `Page`, and `PageToken` to paginate the results.
+     *
+     * Retrieve a list of participants belonging to the account used to make the
+     * request
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Participant resources to read.
+     * @param string $conferenceSid
+     *   The SID of the conference with the participants to read.
+     * @param bool|null $muted
+     *   Whether to return only participants that are muted. Can be: `true` or
+     *   `false`.
+     * @param bool|null $hold
+     *   Whether to return only participants that are on hold. Can be: `true` or
+     *   `false`.
+     * @param bool|null $coaching
+     *   Whether to return only participants who are coaching another call. Can be:
+     *   `true` or `false`.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<
+     *     int,
+     *     array{
+     *         data:ListConferencesParticipantsResponse,
+     *         items:list<ApiV2010AccountConferenceParticipant>,
+     *         hasMore:bool,
+     *     }
+     * >
+     */
+
+    public static function listConferencesParticipantsPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string $conferenceSid,
+        bool|null $muted = null,
+        bool|null $hold = null,
+        bool|null $coaching = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Conferences/' . SdkClient::encodePathSegment($conferenceSid, 'ConferenceSid') . '/Participants.json';
+        $_page = self::listConferencesParticipants(
+            $clientConfig,
+            $accountSid,
+            $conferenceSid,
+            $muted,
+            $hold,
+            $coaching,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->participants ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listConferencesParticipants");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListConferencesParticipantsResponse::class,
+                operationId: 'listConferencesParticipants',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListConferencesParticipantsResponse::class);
+        }
+    }
 }

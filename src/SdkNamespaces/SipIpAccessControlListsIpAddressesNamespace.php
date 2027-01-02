@@ -55,6 +55,46 @@ class SipIpAccessControlListsIpAddressesNamespace
         );
     }
     /**
+     * Lists the IP addresses associated with an IP access control list. Use the
+     * account and list identifiers to select the list, and the pagination parameters
+     * to navigate its associated addresses. The response includes address resources
+     * and pagination metadata.
+     *
+     * Read multiple IpAddress resources.
+     *
+     * @param string $accountSid
+     *   The unique id of the [Account](https://www.twilio.com/docs/iam/api/account)
+     *   responsible for this resource.
+     * @param string $ipAccessControlListSid
+     *   The IpAccessControlList Sid that identifies the IpAddress resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountSipSipIpAccessControlListSipIpAddress>
+     */
+    public function listPaginated(
+        string $accountSid,
+        string $ipAccessControlListSid,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        yield from SipIpAccessControlListsIpAddresses::listSipIpAccessControlListsIpAddressesPaginated(
+            $this->clientConfig,
+            $accountSid,
+            $ipAccessControlListSid,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+    }
+    /**
      * Creates an IP address resource in an IP access control list. Provide
      * `FriendlyName` and an IPv4 address in `IpAddress`; optionally set
      * `CidrPrefixLength` to specify the address prefix. The prefix defaults to the

@@ -216,4 +216,128 @@ trait ApplicationsAccountsMethods
             static fn() => SdkClient::typedData($sdkResponse, ListApplicationsResponse::class),
         );
     }
+
+    /**
+     * Lists application resources created by a specific account. Filter the results
+     * by `FriendlyName`, and use the pagination parameters to navigate the list.
+     *
+     * Retrieve a list of applications representing an application within the
+     * requesting account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Application resources to read.
+     * @param string|null $friendlyName
+     *   The string that identifies the Application resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,ApiV2010AccountApplication>
+     */
+    public static function listApplicationsPaginated(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $friendlyName = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Applications.json';
+        $_page = self::listApplications(
+            $clientConfig,
+            $accountSid,
+            $friendlyName,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->applications ?? [];
+            foreach ($_items as $_item) {
+                yield $_item;
+            }
+            $_nextUrl = $_page->nextPageUri;
+            if ($_nextUrl === null || $_nextUrl === '') {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listApplications");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListApplicationsResponse::class,
+                operationId: 'listApplications',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListApplicationsResponse::class);
+        }
+    }
+
+    /**
+     * Lists application resources created by a specific account. Filter the results
+     * by `FriendlyName`, and use the pagination parameters to navigate the list.
+     *
+     * Retrieve a list of applications representing an application within the
+     * requesting account
+     *
+     * @param string $accountSid
+     *   The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that
+     *   created the Application resources to read.
+     * @param string|null $friendlyName
+     *   The string that identifies the Application resources to read.
+     * @param int|null $pageSize
+     *   How many resources to return in each list page. The default is 50, and the
+     *   maximum is 1000.
+     * @param int|null $page
+     *   The page index. This value is simply for client state.
+     * @param string|null $pageToken
+     *   The page token. This is provided by the API.
+     * @return \Generator<int,array{data:ListApplicationsResponse,items:list<ApiV2010AccountApplication>,hasMore:bool}>
+     */
+
+    public static function listApplicationsPages(
+        ClientConfig $clientConfig,
+        string $accountSid,
+        string|null $friendlyName = null,
+        int|null $pageSize = null,
+        int|null $page = null,
+        string|null $pageToken = null,
+        ?RequestOptions $requestOptions = null,
+    ): \Generator {
+        $_address = '/2010-04-01/Accounts/' . SdkClient::encodePathSegment($accountSid, 'AccountSid') . '/Applications.json';
+        $_page = self::listApplications(
+            $clientConfig,
+            $accountSid,
+            $friendlyName,
+            $pageSize,
+            $page,
+            $pageToken,
+            $requestOptions,
+        );
+        while (true) {
+            $_items = $_page->applications ?? [];
+            $_nextUrl = $_page->nextPageUri;
+            $_hasMore = !($_nextUrl === null || $_nextUrl === '');
+            yield ['data' => $_page, 'items' => $_items, 'hasMore' => $_hasMore];
+            if (!$_hasMore) {
+                return;
+            }
+            $_address = SdkClient::resolveLink($_address, $_nextUrl, $clientConfig, "listApplications");
+            $_response = SdkClient::request(
+                'GET',
+                $_address,
+                $clientConfig,
+                returnType: ListApplicationsResponse::class,
+                operationId: 'listApplications',
+                requestOptions: $requestOptions,
+            );
+            $_page = SdkClient::typedData($_response, ListApplicationsResponse::class);
+        }
+    }
 }

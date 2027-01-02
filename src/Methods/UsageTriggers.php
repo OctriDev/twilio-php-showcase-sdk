@@ -10,4 +10,5 @@ namespace OctridevTwilio;
 class UsageTriggers
 {
     use UsageTriggersMethods;
+    use UsageTriggersJsonMethods;
 }
